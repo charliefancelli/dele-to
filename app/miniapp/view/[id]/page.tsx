@@ -7,8 +7,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { ArrowLeft, Key } from "lucide-react"
 import Link from "next/link"
+import { useParams } from "next/navigation"
 
-export default function MiniAppViewPage({ params }: { params: { id: string } }) {
+export default function MiniAppViewPage() {
+  // Next 15 : `params` est une promesse côté page ; dans un composant client on lit le segment avec useParams().
+  const params = useParams<{ id: string }>()
   useEffect(() => {
     const initializeMiniApp = async () => {
       try {

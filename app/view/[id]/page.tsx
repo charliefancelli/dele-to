@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Eye, Shield, AlertTriangle, Clock, Key, Lock, RefreshCw, Info, Link2Off } from "lucide-react"
 import Link from "next/link"
+import { useParams } from "next/navigation"
 import { getSecureShare, getShareMetadata } from "../../actions/share"
 import { SecureCrypto } from "../../../lib/crypto"
 import { accessTips } from "@/components/access-tips"
@@ -37,7 +38,9 @@ interface ShareMetadata {
   requirePassword: boolean
 }
 
-export default function ViewPage({ params }: { params: { id: string } }) {
+export default function ViewPage() {
+  // Next 15 : `params` est une promesse côté page ; dans un composant client on lit le segment avec useParams().
+  const params = useParams<{ id: string }>()
   const [shareId, setShareId] = useState<string>("")
   const [share, setShare] = useState<SecureShare | null>(null)
   const [metadata, setMetadata] = useState<ShareMetadata | null>(null)
