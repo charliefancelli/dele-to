@@ -8,18 +8,18 @@ import { ConsoleMessage } from '@/components/console-message'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'DELETO | Secure Credential Sharing',
-  description: 'Secure credential sharing with client-side AES-256 encryption',
-  keywords: 'secure sharing, password sharing, credential sharing, AES encryption, temporary links, secret sharing, encrypted messages, secure communication, privacy, cybersecurity',
+  title: 'DELETO | Partage sécurisé d’identifiants',
+  description: 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur',
+  keywords: 'partage sécurisé, partage de mots de passe, partage d’identifiants, chiffrement AES, liens temporaires, partage de secrets, messages chiffrés, communication sécurisée, confidentialité, cybersécurité',
   openGraph: {
-    title: 'DELETO | Secure Credential Sharing',
-    description: 'Secure credential sharing with client-side AES-256 encryption',
+    title: 'DELETO | Partage sécurisé d’identifiants',
+    description: 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur',
     images: ['/SEO.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DELETO | Secure Credential Sharing',
-    description: 'Secure credential sharing with client-side AES-256 encryption',
+    title: 'DELETO | Partage sécurisé d’identifiants',
+    description: 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur',
     images: ['/SEO.png'],
   },
   other: {
@@ -27,16 +27,16 @@ export const metadata: Metadata = {
     'fc:miniapp:name': 'DELE.TO',
     'fc:miniapp:icon': 'https://dele.to/favicon.png',
     'fc:miniapp:url': 'https://dele.to/miniapp',
-    'fc:miniapp:buttonTitle': '🔒 Share Securely',
+    'fc:miniapp:buttonTitle': '🔒 Partager en sécurité',
     'fc:miniapp:splashImageUrl': 'https://dele.to/favicon.png',
     'fc:miniapp:splashBackgroundColor': '#f8fafc',
     'fc:miniapp:manifest': 'https://dele.to/.well-known/farcaster.json',
-    'og:title': 'DELETO | Secure Credential Sharing',
-    'og:description': 'Secure credential sharing with client-side AES-256 encryption',
+    'og:title': 'DELETO | Partage sécurisé d’identifiants',
+    'og:description': 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur',
     'og:image': 'https://dele.to/SEO.png',
     'twitter:card': 'summary_large_image',
-    'twitter:title': 'DELETO | Secure Credential Sharing',
-    'twitter:description': 'Secure credential sharing with client-side AES-256 encryption',
+    'twitter:title': 'DELETO | Partage sécurisé d’identifiants',
+    'twitter:description': 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur',
     'twitter:image': 'https://dele.to/SEO.png',
   },
 }
@@ -47,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
       <head />
       <body
         className={`min-h-screen flex flex-col ${GeistSans.className} ${GeistSans.variable} ${GeistMono.variable}`}

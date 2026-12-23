@@ -33,10 +33,10 @@ export async function GET() {
   // Return frame metadata for GET requests
   return NextResponse.json({
     name: 'DELE.TO',
-    description: 'Secure credential sharing with client-side AES-256 encryption',
+    description: 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur',
     image: '/SEO.png',
     button: {
-      title: '🔒 Share Securely',
+      title: '🔒 Partager en sécurité',
       action: 'link',
       target: '/create'
     }

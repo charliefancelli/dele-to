@@ -18,16 +18,16 @@ export default function MiniAppCreatePage() {
           <Link href="/miniapp">
             <Button variant="ghost">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to MiniApp Home
+              Retourner à l’accueil de la MiniApp
             </Button>
           </Link>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Create Secure Share</CardTitle>
+            <CardTitle>Créer un partage sécurisé</CardTitle>
             <CardDescription>
-              Encrypt and share sensitive information with client-side AES-256 encryption
+              Chiffrez et partagez des informations sensibles, avec un chiffrement AES-256 dans votre navigateur
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -35,19 +35,19 @@ export default function MiniAppCreatePage() {
               <Alert>
                 <Key className="w-4 h-4" />
                 <AlertDescription>
-                  <strong>MiniApp Mode:</strong> Your data is encrypted client-side with AES-256. 
-                  The encryption key is embedded in the share URL and never sent to our servers.
+                  <strong>Mode MiniApp :</strong> vos données sont chiffrées en AES-256 dans votre navigateur.
+                  La clé de chiffrement est intégrée à l’URL du partage et n’est jamais envoyée à nos serveurs.
                 </AlertDescription>
               </Alert>
               
               <div className="text-center">
                 <p className="text-gray-600">
-                  This is a simplified version for the Farcaster MiniApp. 
-                  Visit the full site for advanced features.
+                  Ceci est une version simplifiée pour la MiniApp Farcaster.
+                  Rendez-vous sur le site complet pour les fonctions avancées.
                 </p>
                 <Link href="/create" target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" className="mt-2">
-                    Open Full Version
+                    Ouvrir la version complète
                   </Button>
                 </Link>
               </div>

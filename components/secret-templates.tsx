@@ -75,13 +75,13 @@ function formatExpiry(value: string): string {
 function validateExpiry(value: string): string | null {
   if (!value) return null
   const match = value.match(/^(\d{2})\/(\d{2})$/)
-  if (!match) return "Format: MM/YY"
+  if (!match) return "Format : MM/AA"
   const month = parseInt(match[1], 10)
-  return month < 1 || month > 12 ? "Invalid month (01-12)" : null
+  return month < 1 || month > 12 ? "Mois invalide (01-12)" : null
 }
 
 function validateCVV(value: string): string | null {
-  return value && !/^\d{3,4}$/.test(value) ? "3 or 4 digits" : null
+  return value && !/^\d{3,4}$/.test(value) ? "3 ou 4 chiffres" : null
 }
 
 function validateURL(value: string): string | null {
@@ -90,124 +90,124 @@ function validateURL(value: string): string | null {
     new URL(value)
     return null
   } catch {
-    return "Invalid URL"
+    return "URL invalide"
   }
 }
 
 export const TEMPLATES: TemplateDef[] = [
   {
     id: "plain",
-    label: "Plain Text",
-    description: "Free-form secret content",
+    label: "Texte libre",
+    description: "Contenu secret au format libre",
     icon: FileText,
     fields: [],
   },
   {
     id: "login",
-    label: "Login / Password",
-    description: "Service, username, and password",
+    label: "Identifiant / mot de passe",
+    description: "Service, identifiant et mot de passe",
     icon: KeyRound,
     fields: [
-      { key: "service", label: "Service / Website", placeholder: "e.g., GitHub, Gmail" },
+      { key: "service", label: "Service / site web", placeholder: "ex. : GitHub, Gmail" },
       { key: "url", label: "URL", placeholder: "https://example.com", inputMode: "url", validate: validateURL },
-      { key: "username", label: "Username / Email", placeholder: "you@example.com", inputMode: "email" },
-      { key: "password", label: "Password", type: "password" },
-      { key: "mfa", label: "2FA Backup Code (optional)", placeholder: "123456", inputMode: "numeric", maxLength: 8 },
-      { key: "notes", label: "Notes (optional)", type: "textarea" },
+      { key: "username", label: "Identifiant / e-mail", placeholder: "vous@exemple.com", inputMode: "email" },
+      { key: "password", label: "Mot de passe", type: "password" },
+      { key: "mfa", label: "Code de secours 2FA (facultatif)", placeholder: "123456", inputMode: "numeric", maxLength: 8 },
+      { key: "notes", label: "Notes (facultatif)", type: "textarea" },
     ],
   },
   {
     id: "credit_card",
-    label: "Credit Card",
-    description: "Card details",
+    label: "Carte bancaire",
+    description: "Informations de la carte",
     icon: CreditCard,
     fields: [
-      { key: "cardholder", label: "Cardholder Name", placeholder: "John Doe" },
-      { key: "number", label: "Card Number", placeholder: "4242 4242 4242 4242", mono: true, inputMode: "numeric", maxLength: 19, format: formatCardNumber },
-      { key: "expiry", label: "Expiry (MM/YY)", placeholder: "12/29", inputMode: "numeric", maxLength: 5, format: formatExpiry, validate: validateExpiry },
+      { key: "cardholder", label: "Titulaire de la carte", placeholder: "Jean Dupont" },
+      { key: "number", label: "Numéro de carte", placeholder: "4242 4242 4242 4242", mono: true, inputMode: "numeric", maxLength: 19, format: formatCardNumber },
+      { key: "expiry", label: "Expiration (MM/AA)", placeholder: "12/29", inputMode: "numeric", maxLength: 5, format: formatExpiry, validate: validateExpiry },
       { key: "cvv", label: "CVV / CVC", type: "password", placeholder: "123", inputMode: "numeric", maxLength: 4, validate: validateCVV },
-      { key: "zip", label: "Billing ZIP (optional)", placeholder: "10001", inputMode: "numeric", maxLength: 10 },
-      { key: "notes", label: "Notes (optional)", type: "textarea" },
+      { key: "zip", label: "Code postal de facturation (facultatif)", placeholder: "75001", inputMode: "numeric", maxLength: 10 },
+      { key: "notes", label: "Notes (facultatif)", type: "textarea" },
     ],
   },
   {
     id: "api_key",
-    label: "API Key",
-    description: "Service credential with optional secret",
+    label: "Clé API",
+    description: "Clé d’accès à un service, avec secret facultatif",
     icon: Code2,
     fields: [
-      { key: "service", label: "Service", placeholder: "e.g., Stripe, OpenAI" },
-      { key: "environment", label: "Environment", type: "select", options: ["production", "staging", "development", "test"] },
-      { key: "key", label: "API Key / Token", type: "password", mono: true },
-      { key: "secret", label: "API Secret (optional)", type: "password", mono: true },
-      { key: "notes", label: "Notes (optional)", type: "textarea" },
+      { key: "service", label: "Service", placeholder: "ex. : Stripe, OpenAI" },
+      { key: "environment", label: "Environnement", type: "select", options: ["production", "staging", "development", "test"] },
+      { key: "key", label: "Clé API / jeton", type: "password", mono: true },
+      { key: "secret", label: "Secret API (facultatif)", type: "password", mono: true },
+      { key: "notes", label: "Notes (facultatif)", type: "textarea" },
     ],
   },
   {
     id: "ssh_key",
-    label: "SSH Key",
-    description: "Private key with optional passphrase",
+    label: "Clé SSH",
+    description: "Clé privée, avec phrase secrète facultative",
     icon: Terminal,
     fields: [
-      { key: "host", label: "Host (optional)", placeholder: "git@github.com or 10.0.0.1" },
-      { key: "username", label: "Username (optional)", placeholder: "ubuntu" },
-      { key: "keyType", label: "Key Type", type: "select", options: ["ed25519", "rsa", "ecdsa", "dsa"] },
-      { key: "privateKey", label: "Private Key", type: "textarea", placeholder: "-----BEGIN OPENSSH PRIVATE KEY-----\n...\n-----END OPENSSH PRIVATE KEY-----", mono: true },
-      { key: "passphrase", label: "Passphrase (optional)", type: "password" },
+      { key: "host", label: "Hôte (facultatif)", placeholder: "git@github.com ou 10.0.0.1" },
+      { key: "username", label: "Nom d’utilisateur (facultatif)", placeholder: "ubuntu" },
+      { key: "keyType", label: "Type de clé", type: "select", options: ["ed25519", "rsa", "ecdsa", "dsa"] },
+      { key: "privateKey", label: "Clé privée", type: "textarea", placeholder: "-----BEGIN OPENSSH PRIVATE KEY-----\n...\n-----END OPENSSH PRIVATE KEY-----", mono: true },
+      { key: "passphrase", label: "Phrase secrète (facultatif)", type: "password" },
     ],
   },
   {
     id: "wifi",
     label: "Wi-Fi",
-    description: "Network credentials",
+    description: "Accès au réseau",
     icon: Wifi,
     fields: [
-      { key: "ssid", label: "Network Name (SSID)", placeholder: "MyHomeWiFi" },
-      { key: "password", label: "Password", type: "password" },
-      { key: "security", label: "Security", type: "select", options: ["WPA3", "WPA2", "WPA", "WEP", "Open"] },
-      { key: "notes", label: "Notes (optional)", type: "textarea" },
+      { key: "ssid", label: "Nom du réseau (SSID)", placeholder: "MonWiFi" },
+      { key: "password", label: "Mot de passe", type: "password" },
+      { key: "security", label: "Sécurité", type: "select", options: ["WPA3", "WPA2", "WPA", "WEP", "Ouvert"] },
+      { key: "notes", label: "Notes (facultatif)", type: "textarea" },
     ],
   },
   {
     id: "bank",
-    label: "Bank Account",
-    description: "Account and routing details",
+    label: "Compte bancaire",
+    description: "Coordonnées bancaires",
     icon: Landmark,
     fields: [
-      { key: "bank", label: "Bank Name", placeholder: "e.g., Chase, Revolut" },
-      { key: "holder", label: "Account Holder", placeholder: "John Doe" },
-      { key: "account", label: "Account Number / IBAN", mono: true },
-      { key: "routing", label: "Routing / SWIFT / BIC", mono: true },
-      { key: "notes", label: "Notes (optional)", type: "textarea" },
+      { key: "bank", label: "Nom de la banque", placeholder: "ex. : BNP Paribas, Revolut" },
+      { key: "holder", label: "Titulaire du compte", placeholder: "Jean Dupont" },
+      { key: "account", label: "Numéro de compte / IBAN", mono: true },
+      { key: "routing", label: "Code banque / SWIFT / BIC", mono: true },
+      { key: "notes", label: "Notes (facultatif)", type: "textarea" },
     ],
   },
   {
     id: "crypto_wallet",
-    label: "Crypto Wallet",
-    description: "Seed phrase or private key",
+    label: "Portefeuille crypto",
+    description: "Phrase de récupération ou clé privée",
     icon: Bitcoin,
     fields: [
-      { key: "network", label: "Network", type: "select", options: ["Bitcoin", "Ethereum", "Solana", "Polygon", "Other"] },
-      { key: "address", label: "Wallet Address (optional)", mono: true },
-      { key: "seedPhrase", label: "Seed Phrase (12 / 24 words)", type: "textarea", placeholder: "word1 word2 word3 ...", mono: true },
-      { key: "privateKey", label: "Private Key (optional)", type: "password", mono: true },
-      { key: "notes", label: "Notes (optional)", type: "textarea" },
+      { key: "network", label: "Réseau", type: "select", options: ["Bitcoin", "Ethereum", "Solana", "Polygon", "Autre"] },
+      { key: "address", label: "Adresse du portefeuille (facultatif)", mono: true },
+      { key: "seedPhrase", label: "Phrase de récupération (12 / 24 mots)", type: "textarea", placeholder: "mot1 mot2 mot3 ...", mono: true },
+      { key: "privateKey", label: "Clé privée (facultatif)", type: "password", mono: true },
+      { key: "notes", label: "Notes (facultatif)", type: "textarea" },
     ],
   },
   {
     id: "secure_note",
-    label: "Secure Note",
-    description: "Titled note",
+    label: "Note sécurisée",
+    description: "Note avec titre",
     icon: StickyNote,
     fields: [
-      { key: "noteTitle", label: "Note Title", placeholder: "e.g., Safe combination" },
-      { key: "body", label: "Content", type: "textarea" },
+      { key: "noteTitle", label: "Titre de la note", placeholder: "ex. : code du coffre" },
+      { key: "body", label: "Contenu", type: "textarea" },
     ],
   },
 ]
 
 function prettyLabel(field: TemplateField): string {
-  return field.label.replace(/\s*\(optional\)\s*$/i, "").trim()
+  return field.label.replace(/\s*\(facultatif\)\s*$/i, "").trim()
 }
 
 export function serializeTemplate(templateId: TemplateId, values: Record<string, string>): string {
@@ -274,9 +274,9 @@ export function SecretTemplates({ templateId, onTemplateChange, content, onConte
   return (
     <div className="space-y-3 p-4 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <Label className="text-base font-medium">Secret Content *</Label>
+        <Label className="text-base font-medium">Contenu du secret *</Label>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-xs px-2 py-1">NEW</Badge>
+          <Badge variant="outline" className="text-xs px-2 py-1">NOUVEAU</Badge>
           <div className="min-w-[200px]">
             <Select value={templateId} onValueChange={(value) => switchTemplate(value as TemplateId)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
@@ -305,7 +305,7 @@ export function SecretTemplates({ templateId, onTemplateChange, content, onConte
       {template.id === "plain" ? (
         <Textarea
           id="content"
-          placeholder="Enter your password, API key, or sensitive information here..."
+          placeholder="Saisissez ici votre mot de passe, votre clé API ou toute information sensible..."
           value={content}
           onChange={(event) => updateField("_plain", event.target.value)}
           required
@@ -333,7 +333,7 @@ export function SecretTemplates({ templateId, onTemplateChange, content, onConte
                   />
                 ) : field.type === "select" ? (
                   <Select value={value} onValueChange={(selected) => updateField(field.key, selected, field)}>
-                    <SelectTrigger id={`tpl-${field.key}`}><SelectValue placeholder="Select..." /></SelectTrigger>
+                    <SelectTrigger id={`tpl-${field.key}`}><SelectValue placeholder="Sélectionner..." /></SelectTrigger>
                     <SelectContent>
                       {(field.options || []).map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
                     </SelectContent>
@@ -368,7 +368,7 @@ export function SecretTemplates({ templateId, onTemplateChange, content, onConte
               </div>
             )
           })}
-          <p className="text-xs text-gray-500">Fields are combined into a single encrypted payload. Empty optional fields are omitted.</p>
+          <p className="text-xs text-gray-500">Les champs sont réunis dans un seul contenu chiffré. Les champs facultatifs laissés vides sont omis.</p>
         </div>
       )}
     </div>
@@ -472,11 +472,11 @@ function FieldRow({ field, value }: { field: TemplateField; value: string }) {
       </div>
       <div className="flex-shrink-0 flex items-center gap-0.5 opacity-60 group-hover:opacity-100 transition-opacity">
         {sensitive && (
-          <Button type="button" variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => setRevealed((current) => !current)} aria-label={revealed ? "Hide" : "Reveal"}>
+          <Button type="button" variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => setRevealed((current) => !current)} aria-label={revealed ? "Masquer" : "Afficher"}>
             {revealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
           </Button>
         )}
-        <Button type="button" variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={copy} aria-label="Copy">
+        <Button type="button" variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={copy} aria-label="Copier">
           {copied ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
         </Button>
       </div>
@@ -510,10 +510,10 @@ export function DecryptedTemplateView({ content }: { content: string }) {
         <div className="flex items-center gap-2 min-w-0">
           <Icon className="w-4 h-4 text-gray-500 flex-shrink-0" />
           <span className="text-sm font-medium text-gray-700 dark:text-gray-200 truncate">{template.label}</span>
-          <Badge variant="outline" className="text-[10px] px-1.5 py-0 flex-shrink-0">Template</Badge>
+          <Badge variant="outline" className="text-[10px] px-1.5 py-0 flex-shrink-0">Modèle</Badge>
         </div>
         <Button type="button" variant="ghost" size="sm" className="h-7 gap-1.5 text-xs" onClick={copyAll}>
-          {copiedAll ? <><Check className="w-3.5 h-3.5 text-green-600" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy all</>}
+          {copiedAll ? <><Check className="w-3.5 h-3.5 text-green-600" /> Copié</> : <><Copy className="w-3.5 h-3.5" /> Tout copier</>}
         </Button>
       </div>
       <div className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -541,10 +541,10 @@ function PlainDecryptedView({ content }: { content: string }) {
       <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
         <div className="flex items-center gap-2 min-w-0">
           <FileText className="w-4 h-4 text-gray-500 flex-shrink-0" />
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-200 truncate">Plain Text</span>
+          <span className="text-sm font-medium text-gray-700 dark:text-gray-200 truncate">Texte libre</span>
         </div>
         <Button type="button" variant="ghost" size="sm" className="h-7 gap-1.5 text-xs" onClick={copy}>
-          {copied ? <><Check className="w-3.5 h-3.5 text-green-600" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy</>}
+          {copied ? <><Check className="w-3.5 h-3.5 text-green-600" /> Copié</> : <><Copy className="w-3.5 h-3.5" /> Copier</>}
         </Button>
       </div>
       <pre className="whitespace-pre-wrap break-all font-mono text-sm text-gray-900 dark:text-gray-100 p-4 leading-relaxed">{content}</pre>

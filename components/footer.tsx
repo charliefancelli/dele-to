@@ -11,22 +11,22 @@ export function Footer() {
                     <div className="space-y-3">
                         <h3 className="font-semibold text-lg">DELE.TO</h3>
                         <p className="text-sm text-muted-foreground">
-                            Secure credential sharing with zero-knowledge encryption.
+                            Partage sécurisé d’identifiants, avec un chiffrement zéro connaissance.
                         </p>
                     </div>
 
                     {/* Product */}
                     <div className="space-y-3">
-                        <h4 className="font-medium">Product</h4>
+                        <h4 className="font-medium">Produit</h4>
                         <ul className="space-y-2 text-sm text-muted-foreground">
                             <li>
                                 <Link href="/create" className="hover:text-foreground transition-colors">
-                                    Create Share
+                                    Créer un partage
                                 </Link>
                             </li>
                             <li>
                                 <Link href="/about" className="hover:text-foreground transition-colors">
-                                    How It Works
+                                    Comment ça marche
                                 </Link>
                             </li>
                             <li>
@@ -63,7 +63,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <Link href="/alternatives" className="hover:text-foreground transition-colors">
-                                    All Alternatives
+                                    Toutes les alternatives
                                 </Link>
                             </li>
                         </ul>
@@ -71,7 +71,7 @@ export function Footer() {
 
                     {/* Legal & Social */}
                     <div className="space-y-3">
-                        <h4 className="font-medium">Links</h4>
+                        <h4 className="font-medium">Liens</h4>
                         <ul className="space-y-2 text-sm text-muted-foreground">
                             <li>
                                 <a
@@ -81,7 +81,7 @@ export function Footer() {
                                     className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
                                 >
                                     <Globe className="h-3 w-3" />
-                                    Website
+                                    Site web
                                 </a>
                             </li>
                             <li>
@@ -92,7 +92,7 @@ export function Footer() {
                                     className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
                                 >
                                     <GitHubLogoIcon className="h-3 w-3" />
-                                    GitHub Repo
+                                    Dépôt GitHub
                                 </a>
                             </li>
                             {/* <li>
@@ -110,7 +110,7 @@ export function Footer() {
                 </div>
 
                 <div className="border-t mt-8 pt-6 text-center text-sm text-muted-foreground">
-                    <p>© {new Date().getFullYear()} © Copyright DELE.TO. Built with ❤️ for secure sharing.</p>
+                    <p>© {new Date().getFullYear()} © Copyright DELE.TO. Conçu avec ❤️ pour un partage sécurisé.</p>
                     <div className="mt-2">
                         <a
                             href="https://github.com/dele-to/dele-to"
@@ -119,7 +119,7 @@ export function Footer() {
                             className="inline-flex items-center gap-2 text-foreground hover:underline"
                         >
                             <GitHubLogoIcon className="h-4 w-4" />
-                            <span className="font-medium">Open source on GitHub</span>
+                            <span className="font-medium">Open source sur GitHub</span>
                         </a>
                     </div>
                 </div>

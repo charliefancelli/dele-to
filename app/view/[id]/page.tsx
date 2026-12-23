@@ -84,10 +84,10 @@ export default function ViewPage() {
       if (result.success && result.data) {
         setMetadata(result.data as ShareMetadata)
       } else {
-        setError(result.error || "Failed to load share metadata")
+        setError(result.error || "Impossible de charger les informations du partage")
       }
     } catch (error) {
-      setError("Failed to load share metadata")
+      setError("Impossible de charger les informations du partage")
     }
   }
 
@@ -133,10 +133,10 @@ export default function ViewPage() {
           return capability
           
         } catch (error) {
-          setError("Invalid or corrupted encryption key in URL")
+          setError("La clé de chiffrement de l’URL est invalide ou corrompue")
         }
       } else {
-        setError("No encryption key found in URL. Make sure you're using the complete share link.")
+        setError("Aucune clé de chiffrement dans l’URL. Vérifiez que vous utilisez le lien de partage complet.")
       }
     }
 
@@ -146,12 +146,12 @@ export default function ViewPage() {
   const handleAccess = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!encryptionKey) {
-      setError("Encryption key not available")
+      setError("Clé de chiffrement indisponible")
       return
     }
 
     if (!shareId) {
-      setError("Share ID not available")
+      setError("Identifiant du partage indisponible")
       return
     }
 
@@ -172,13 +172,13 @@ export default function ViewPage() {
           setDecryptedContent(decrypted)
           setShowContent(true)
         } catch (decryptError) {
-          setError("Failed to decrypt content. The encryption key may be incorrect or corrupted.")
+          setError("Impossible de déchiffrer le contenu. La clé de chiffrement est peut-être incorrecte ou corrompue.")
         }
       } else {
-        setError(result.error || "Failed to access secure share")
+        setError(result.error || "Impossible d’accéder au partage sécurisé")
       }
     } catch (error) {
-      setError("An unexpected error occurred")
+      setError("Une erreur inattendue s’est produite")
     } finally {
       setIsLoading(false)
     }
@@ -189,7 +189,7 @@ export default function ViewPage() {
     const expires = new Date(expiresAt)
     const diff = expires.getTime() - now.getTime()
 
-    if (diff <= 0) return "Expired"
+    if (diff <= 0) return "Expiré"
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24))
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
@@ -197,15 +197,15 @@ export default function ViewPage() {
     const seconds = Math.floor((diff % (1000 * 60)) / 1000)
 
     if (days > 0) {
-      return `${days}d ${hours}h remaining`
+      return `${days} j ${hours} h restantes`
     }
     if (hours > 0) {
-      return `${hours}h ${minutes}m remaining`
+      return `${hours} h ${minutes} min restantes`
     }
     if (minutes > 0) {
-      return `${minutes}m ${seconds}s remaining`
+      return `${minutes} min ${seconds} s restantes`
     }
-    return `${seconds}s remaining`
+    return `${seconds} s restantes`
   }
 
   if (!isClient) {
@@ -213,7 +213,7 @@ export default function ViewPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p>Loading secure decryption...</p>
+          <p>Chargement du déchiffrement sécurisé…</p>
         </div>
       </div>
     )
@@ -230,9 +230,9 @@ export default function ViewPage() {
                   <Shield className="w-8 h-8 text-green-600" />
                 </div>
               </div>
-              <CardTitle className="text-center">{share.title || "Secure Content"}</CardTitle>
+              <CardTitle className="text-center">{share.title || "Contenu sécurisé"}</CardTitle>
               <CardDescription className="text-center">
-                Content decrypted successfully using client-side AES-256 encryption
+                Contenu déchiffré dans votre navigateur avec le chiffrement AES-256
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -245,14 +245,14 @@ export default function ViewPage() {
                   <div className="flex items-center gap-2 pl-4">
                     <Eye className="w-4 h-4 text-blue-500" />
                     <span className="text-blue-600 dark:text-blue-400 font-medium">
-                      {share.currentViews}/{share.maxViews} views
+                      {share.currentViews}/{share.maxViews} {share.maxViews > 1 ? "lectures" : "lecture"}
                     </span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <Label className="text-xs uppercase tracking-wide text-muted-foreground">Decrypted Content</Label>
+                <Label className="text-xs uppercase tracking-wide text-muted-foreground">Contenu déchiffré</Label>
                 <div className="mt-2">
                   <DecryptedTemplateView content={decryptedContent} />
                 </div>
@@ -262,12 +262,12 @@ export default function ViewPage() {
                 <Key className="w-4 h-4" />
                 <AlertDescription className="space-y-1">
                   <p>
-                    <strong>Security notice:</strong> This content was decrypted locally in your browser. The server
-                    never had access to your unencrypted data or the decryption key.
+                    <strong>Note de sécurité :</strong> ce contenu a été déchiffré localement, dans votre navigateur. Le
+                    serveur n’a jamais eu accès à vos données en clair ni à la clé de déchiffrement.
                   </p>
                   <p>
-                    This content has been viewed and may be automatically destroyed based on the expiration settings.
-                    Save it securely if needed.
+                    Ce contenu a été lu et peut être détruit automatiquement selon les réglages d’expiration.
+                    Conservez-le en lieu sûr si nécessaire.
                   </p>
                 </AlertDescription>
               </Alert>
@@ -276,7 +276,7 @@ export default function ViewPage() {
                 <Link href="/create">
                   <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white gap-2">
                     <Lock className="w-4 h-4" />
-                    Create Your Own Secure Share
+                    Créer votre propre partage sécurisé
                   </Button>
                 </Link>
               </div>
@@ -287,7 +287,7 @@ export default function ViewPage() {
     )
   }
 
-  const shareNotFound = error === "Share not found or has expired"
+  const shareNotFound = error === "Partage introuvable ou expiré"
 
   if (shareNotFound) {
     return (
@@ -301,9 +301,9 @@ export default function ViewPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <h1 className="text-2xl font-bold">Secure Share Not Found</h1>
+                <h1 className="text-2xl font-bold">Partage sécurisé introuvable</h1>
                 <p className="text-sm text-muted-foreground">
-                  This share may have already been viewed and destroyed, expired, or the link is incomplete.
+                  Ce partage a peut-être déjà été lu puis détruit, a expiré, ou le lien est incomplet.
                 </p>
               </div>
               <Link href="/create" className="block">
@@ -312,7 +312,7 @@ export default function ViewPage() {
                   className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white gap-2"
                 >
                   <Lock className="w-4 h-4" />
-                  Create Your Own Secure Share
+                  Créer votre propre partage sécurisé
                 </Button>
               </Link>
             </CardContent>
@@ -332,18 +332,18 @@ export default function ViewPage() {
                 <Shield className="w-8 h-8 text-red-600 dark:text-red-500" />
               </div>
             </div>
-            <CardTitle>Access Secure Content</CardTitle>
+            <CardTitle>Accéder au contenu sécurisé</CardTitle>
             <CardDescription className="flex items-center justify-center gap-1.5">
               <span>
-                {metadata?.title && <>Accessing: {metadata.title} &middot; </>}
-                Client-side decryption with AES-256
+                {metadata?.title && <>Accès à : {metadata.title} &middot; </>}
+                Déchiffrement dans votre navigateur avec AES-256
               </span>
               <Popover open={isAccessTipOpen} onOpenChange={setIsAccessTipOpen}>
                 <PopoverTrigger asChild>
                   <button
                     type="button"
                     className="text-muted-foreground hover:text-foreground shrink-0"
-                    aria-label="Access tip"
+                    aria-label="Conseil d’accès"
                     onMouseEnter={() => setIsAccessTipOpen(true)}
                     onMouseLeave={() => setIsAccessTipOpen(false)}
                   >
@@ -355,7 +355,7 @@ export default function ViewPage() {
                   onMouseEnter={() => setIsAccessTipOpen(true)}
                   onMouseLeave={() => setIsAccessTipOpen(false)}
                 >
-                  <p className="font-medium mb-1">Access Tip: {accessTip.title}</p>
+                  <p className="font-medium mb-1">Conseil d’accès : {accessTip.title}</p>
                   <p className="text-muted-foreground">{accessTip.description}</p>
                 </PopoverContent>
               </Popover>
@@ -372,7 +372,7 @@ export default function ViewPage() {
                   <div className="flex items-center gap-2 pl-4">
                     <Eye className="w-4 h-4 text-blue-500" />
                     <span className="text-blue-600 dark:text-blue-400 font-medium">
-                      {metadata.currentViews}/{metadata.maxViews} views
+                      {metadata.currentViews}/{metadata.maxViews} {metadata.maxViews > 1 ? "lectures" : "lecture"}
                     </span>
                   </div>
                 </div>
@@ -382,10 +382,10 @@ export default function ViewPage() {
             <form onSubmit={handleAccess} className="space-y-4">
               {metadata?.requirePassword && (
                 <div>
-                  <Label htmlFor="password">Access Password</Label>
+                  <Label htmlFor="password">Mot de passe d’accès</Label>
                   <PasswordInput
                     id="password"
-                    placeholder="Enter the required password"
+                    placeholder="Saisissez le mot de passe requis"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -397,11 +397,11 @@ export default function ViewPage() {
                 <Alert variant="destructive">
                   <AlertTriangle className="w-4 h-4" />
                   <AlertDescription>
-                    No encryption key found in URL. Make sure you're using the complete share link including the
-                    fragment (#) part.
+                    Aucune clé de chiffrement dans l’URL. Vérifiez que vous utilisez le lien de partage complet,
+                    fragment (#) compris.
                     <br />
                     <br />
-                    <strong>Expected URL format:</strong>
+                    <strong>Format d’URL attendu :</strong>
                     <br />
                     <code className="text-xs">https://dele.to/view/[id]#[root-secret]</code>
                   </AlertDescription>
@@ -424,12 +424,12 @@ export default function ViewPage() {
                 {isLoading ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    Decrypting...
+                    Déchiffrement…
                   </>
                 ) : (
                   <>
                     <Lock className="w-4 h-4" />
-                    Access Content
+                    Accéder au contenu
                   </>
                 )}
               </Button>
@@ -438,8 +438,8 @@ export default function ViewPage() {
             <Alert className="mt-4">
               <Key className="w-4 h-4" />
               <AlertDescription>
-                <strong>Zero-knowledge:</strong> Decryption happens entirely in your browser. The server never sees your
-                encryption key or decrypted content.
+                <strong>Zéro connaissance :</strong> le déchiffrement se fait entièrement dans votre navigateur. Le serveur
+                ne voit jamais votre clé de chiffrement ni le contenu déchiffré.
               </AlertDescription>
             </Alert>
 

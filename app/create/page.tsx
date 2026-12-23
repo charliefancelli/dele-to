@@ -47,6 +47,14 @@ interface GeneratedLink {
   deleteError?: string
 }
 
+// Libellé affiché pour chaque durée d’expiration (la valeur technique part au serveur).
+const expirationLabels: Record<string, string> = {
+  "15m": "15 minutes",
+  "1h": "1 heure",
+  "24h": "24 heures",
+  "7d": "7 jours",
+}
+
 export default function CreatePage() {
   const [formData, setFormData] = useState({
     title: "",
@@ -149,25 +157,25 @@ export default function CreatePage() {
 
     // Validate form data
     if (!formData.content.trim()) {
-      setError("Please enter some content to share")
+      setError("Veuillez saisir le contenu à partager")
       return
     }
 
     if (formData.multiRecipient && recipients.length === 0) {
-      setError("Please add at least one recipient for multi-recipient sharing")
+      setError("Veuillez ajouter au moins un destinataire pour le partage à plusieurs destinataires")
       return
     }
 
     // Validate passwords for recipients that require them
     const recipientsToProcess = formData.multiRecipient ? recipients : [{
       id: 'single',
-      name: 'there',
+      name: 'ce destinataire',
       ...singleRecipientSettings
     }]
 
     for (const recipient of recipientsToProcess) {
       if (recipient.requirePassword && !recipient.password.trim()) {
-        setError(`Please enter a password for ${recipient.name} or disable password protection`)
+        setError(`Veuillez saisir un mot de passe pour ${recipient.name} ou désactiver la protection par mot de passe`)
         return
       }
     }
@@ -211,7 +219,7 @@ export default function CreatePage() {
             deleteCapability: result.deleteCapability,
           })
         } else {
-          setError(result.error || `Failed to create secure share for ${recipient.name}`)
+          setError(result.error || `Échec de la création du partage sécurisé pour ${recipient.name}`)
           return
         }
       }
@@ -229,7 +237,7 @@ export default function CreatePage() {
       }
     } catch (error) {
       console.error("Failed to create secure share:", error)
-      setError("Failed to create secure share. Please try again.")
+      setError("Échec de la création du partage sécurisé. Veuillez réessayer.")
     } finally {
       setIsLoading(false)
     }
@@ -255,13 +263,13 @@ export default function CreatePage() {
         index === linkIndex
           ? result.success
             ? { ...item, isDeleting: false, deleted: true, deleteCapability: undefined }
-            : { ...item, isDeleting: false, deleteError: result.error || "Failed to delete share" }
+            : { ...item, isDeleting: false, deleteError: result.error || "Échec de la suppression du partage" }
           : item
       ))
     } catch (error) {
       setGeneratedLinks((current) => current.map((item, index) =>
         index === linkIndex
-          ? { ...item, isDeleting: false, deleteError: error instanceof Error ? error.message : "Failed to delete share" }
+          ? { ...item, isDeleting: false, deleteError: error instanceof Error ? error.message : "Échec de la suppression du partage" }
           : item
       ))
     }
@@ -272,7 +280,7 @@ export default function CreatePage() {
       return (
         <Alert className="border-green-200 bg-green-50 text-green-800 dark:border-green-900 dark:bg-green-950/30 dark:text-green-300">
           <Check className="h-4 w-4" />
-          <AlertDescription>This share has been permanently deleted.</AlertDescription>
+          <AlertDescription>Ce partage a été supprimé définitivement.</AlertDescription>
         </Alert>
       )
     }
@@ -290,7 +298,7 @@ export default function CreatePage() {
           >
             <span className="flex items-center gap-2">
               <Trash2 className="h-4 w-4" />
-              Need to revoke this link?
+              Besoin de révoquer ce lien ?
             </span>
             <ChevronDown className="h-4 w-4 transition-transform" />
           </Button>
@@ -298,7 +306,7 @@ export default function CreatePage() {
         <CollapsibleContent>
           <div className="space-y-3 border-t px-3 py-3">
             <p className="text-xs text-muted-foreground">
-              Permanently delete the encrypted share now. Anyone with the link will lose access, and this cannot be undone.
+              Supprimez définitivement le partage chiffré dès maintenant. Toute personne disposant du lien perdra l’accès. Cette action est irréversible.
             </p>
             <Button
               type="button"
@@ -312,7 +320,7 @@ export default function CreatePage() {
               ) : (
                 <Trash2 className="mr-2 h-4 w-4" />
               )}
-              {link.isDeleting ? "Deleting..." : "Delete share permanently"}
+              {link.isDeleting ? "Suppression..." : "Supprimer définitivement le partage"}
             </Button>
             {link.deleteError && (
               <Alert variant="destructive" className="py-2">
@@ -353,10 +361,10 @@ export default function CreatePage() {
                 </div>
               </div>
               <CardTitle className="text-2xl">
-                {formData.multiRecipient ? `${generatedLinks.length} Secure Links Created!` : 'Secure Link Created!'}
+                {formData.multiRecipient ? `${generatedLinks.length} liens sécurisés créés !` : 'Lien sécurisé créé !'}
               </CardTitle>
               <CardDescription>
-                Your secret has been encrypted client-side and is ready to share with {formData.multiRecipient ? 'multiple recipients' : 'your recipient'}
+                Votre secret a été chiffré dans votre navigateur et est prêt à être partagé avec {formData.multiRecipient ? 'plusieurs destinataires' : 'votre destinataire'}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -364,7 +372,7 @@ export default function CreatePage() {
                 <div className="space-y-4">
                   <h3 className="text-lg font-semibold flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Recipient Links
+                    Liens des destinataires
                   </h3>
                   {generatedLinks.map((link) => (
                     <Card key={link.recipientId} className={link.deleted ? "border-l-4 border-l-green-500 opacity-80" : "border-l-4 border-l-blue-500"}>
@@ -374,14 +382,14 @@ export default function CreatePage() {
                           {link.recipientName}
                         </CardTitle>
                         <CardDescription className="text-sm">
-                          Expires: {link.expirationTime} • Max views: {link.maxViews}
-                          {link.requirePassword && ' • Password protected'}
+                          Expire dans : {expirationLabels[link.expirationTime] ?? link.expirationTime} • Lectures max : {link.maxViews}
+                          {link.requirePassword && ' • Protégé par mot de passe'}
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="pt-0 space-y-2">
                         <div className="flex gap-2">
                           <Input 
-                            value={link.deleted ? "This share has been deleted" : link.shareLink}
+                            value={link.deleted ? "Ce partage a été supprimé" : link.shareLink}
                             readOnly 
                             className="font-mono text-xs" 
                           />
@@ -414,18 +422,18 @@ export default function CreatePage() {
                 <div className="space-y-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Label htmlFor="share-link">Secure Share Link</Label>
+                      <Label htmlFor="share-link">Lien de partage sécurisé</Label>
                       {copiedLinkId === generatedLinks[0].recipientId && (
                         <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-500">
                           <Check className="w-3 h-3" />
-                          Copied to clipboard automatically
+                          Copié automatiquement dans le presse-papiers
                         </span>
                       )}
                     </div>
                     <div className="flex gap-2 mt-2">
                       <Input 
                         id="share-link" 
-                        value={generatedLinks[0].deleted ? "This share has been deleted" : generatedLinks[0].shareLink}
+                        value={generatedLinks[0].deleted ? "Ce partage a été supprimé" : generatedLinks[0].shareLink}
                         readOnly 
                         className="font-mono text-sm" 
                       />
@@ -456,11 +464,11 @@ export default function CreatePage() {
                 <Key className="w-4 h-4" />
                 <AlertDescription className="space-y-1">
                   <p>
-                    <strong>Security notice:</strong> The root secret is included in the URL fragment (#) and never
-                    sent to our servers. Only share each complete link with its intended recipient.
+                    <strong>Avis de sécurité :</strong> le secret racine est inclus dans le fragment de l’URL (#) et n’est jamais
+                    envoyé à nos serveurs. Ne partagez chaque lien complet qu’avec son destinataire.
                   </p>
                   <p>
-                    Each link expires based on its own settings and can only be decrypted by someone with the complete link.
+                    Chaque lien expire selon ses propres réglages et ne peut être déchiffré que par une personne disposant du lien complet.
                   </p>
                 </AlertDescription>
               </Alert>
@@ -501,7 +509,7 @@ export default function CreatePage() {
                   }}
                   className="flex-1 bg-red-600 hover:bg-red-700 text-white"
                 >
-                  Create Another
+                  Créer un autre partage
                 </Button>
                 <Link href="/" className="flex-1">
                   <Button
@@ -509,7 +517,7 @@ export default function CreatePage() {
                     className="w-full border-gray-600 text-gray-300 hover:bg-gray-800"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
-                    Home
+                    Accueil
                   </Button>
                 </Link>
               </div>
@@ -531,7 +539,7 @@ export default function CreatePage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 mx-auto mb-4"></div>
-          <p>Loading secure encryption...</p>
+          <p>Chargement du chiffrement sécurisé...</p>
         </div>
       </div>
     )
@@ -543,7 +551,7 @@ export default function CreatePage() {
       <Link href="/" className="fixed top-4 left-4 z-50">
         <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground hover:text-foreground">
           <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          Retour à l’accueil
         </Button>
       </Link>
       <div className="container mx-auto max-w-2xl pt-20 pb-8">
@@ -554,15 +562,15 @@ export default function CreatePage() {
                 <Lock className="w-6 h-6 text-red-600 dark:text-red-500" />
               </div>
               <div>
-                <CardTitle className="text-2xl">Create Secure Share</CardTitle>
+                <CardTitle className="text-2xl">Créer un partage sécurisé</CardTitle>
                 <CardDescription className="flex items-center gap-1.5">
-                  Share sensitive information securely.
+                  Partagez des informations sensibles en toute sécurité.
                   <Popover open={isSecurityTipOpen} onOpenChange={setIsSecurityTipOpen}>
                     <PopoverTrigger asChild>
                       <button
                         type="button"
                         className="text-muted-foreground hover:text-foreground shrink-0"
-                        aria-label="Security tip"
+                        aria-label="Conseil de sécurité"
                         onMouseEnter={() => setIsSecurityTipOpen(true)}
                         onMouseLeave={() => setIsSecurityTipOpen(false)}
                       >
@@ -574,7 +582,7 @@ export default function CreatePage() {
                       onMouseEnter={() => setIsSecurityTipOpen(true)}
                       onMouseLeave={() => setIsSecurityTipOpen(false)}
                     >
-                      <p className="font-medium mb-1">Security Tip: {securityTip.title}</p>
+                      <p className="font-medium mb-1">Conseil de sécurité : {securityTip.title}</p>
                       <p className="text-muted-foreground">{securityTip.description}</p>
                     </PopoverContent>
                   </Popover>
@@ -601,17 +609,17 @@ export default function CreatePage() {
                   >
                     <span className="flex items-center gap-1.5 text-sm truncate">
                       <Tag className="w-3.5 h-3.5 shrink-0" />
-                      {formData.title || "Add a title (optional)"}
+                      {formData.title || "Ajouter un titre (facultatif)"}
                     </span>
                     <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isTitleOpen ? "rotate-180" : ""}`} />
                   </Button>
                 </CollapsibleTrigger>
                 <CollapsibleContent className="pt-2">
-                  <Label htmlFor="title">Title (Optional)</Label>
+                  <Label htmlFor="title">Titre (facultatif)</Label>
                   <Input
                     id="title"
                     autoFocus
-                    placeholder="e.g., Database Password, API Key"
+                    placeholder="ex. : mot de passe de la base, clé API"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   />
@@ -629,7 +637,7 @@ export default function CreatePage() {
               {!formData.multiRecipient && (
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="expiration">Expiration Time</Label>
+                    <Label htmlFor="expiration">Durée avant expiration</Label>
                     <Select
                       value={singleRecipientSettings.expirationTime}
                       onValueChange={(value) => setSingleRecipientSettings({ ...singleRecipientSettings, expirationTime: value })}
@@ -639,15 +647,15 @@ export default function CreatePage() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="15m">15 minutes</SelectItem>
-                        <SelectItem value="1h">1 hour</SelectItem>
-                        <SelectItem value="24h">24 hours</SelectItem>
-                        <SelectItem value="7d">7 days</SelectItem>
+                        <SelectItem value="1h">1 heure</SelectItem>
+                        <SelectItem value="24h">24 heures</SelectItem>
+                        <SelectItem value="7d">7 jours</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   <div>
-                    <Label htmlFor="maxViews">Max Views</Label>
+                    <Label htmlFor="maxViews">Lectures max</Label>
                     <Select
                       value={singleRecipientSettings.maxViews.toString()}
                       onValueChange={(value) => setSingleRecipientSettings({ ...singleRecipientSettings, maxViews: parseInt(value) })}
@@ -656,10 +664,10 @@ export default function CreatePage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">1 view (burn after reading)</SelectItem>
-                        <SelectItem value="3">3 views</SelectItem>
-                        <SelectItem value="5">5 views</SelectItem>
-                        <SelectItem value="10">10 views</SelectItem>
+                        <SelectItem value="1">1 lecture (détruit après lecture)</SelectItem>
+                        <SelectItem value="3">3 lectures</SelectItem>
+                        <SelectItem value="5">5 lectures</SelectItem>
+                        <SelectItem value="10">10 lectures</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -673,9 +681,9 @@ export default function CreatePage() {
                     <div className="flex items-center gap-2">
                       <Settings className="w-4 h-4" />
                       <div className="text-left">
-                        <span>Advanced Settings</span>
-                        <p className="text-xs text-gray-500 mt-1 hidden md:block">Multi-recipient, access controls & more</p>
-                        <p className="text-xs text-gray-500 mt-1 md:hidden">Multi-recipient and access controls</p>
+                        <span>Réglages avancés</span>
+                        <p className="text-xs text-gray-500 mt-1 hidden md:block">Plusieurs destinataires, contrôles d’accès et plus</p>
+                        <p className="text-xs text-gray-500 mt-1 md:hidden">Plusieurs destinataires et contrôles d’accès</p>
                       </div>
                     </div>
                     <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isAdvancedSettingsOpen ? 'rotate-180' : ''}`} />
@@ -688,12 +696,12 @@ export default function CreatePage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Label htmlFor="multiRecipient">Multi-Recipient Sharing</Label>
+                      <Label htmlFor="multiRecipient">Partage à plusieurs destinataires</Label>
                       <Badge variant="outline" className="text-xs px-2 py-1">
-                        NEW
+                        NOUVEAU
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-600">Encrypt separately and generate unique links for different recipients (max 3)</p>
+                    <p className="text-sm text-gray-600">Chiffrez séparément et générez un lien unique par destinataire (3 max)</p>
                   </div>
                   <Switch
                     id="multiRecipient"
@@ -706,7 +714,7 @@ export default function CreatePage() {
                   <Alert>
                     <Users className="w-4 h-4" />
                     <AlertDescription>
-                      <strong>Multi-Recipient Mode:</strong> Your content will be encrypted separately for each recipient, with a unique link and individual expiration and access settings.
+                      <strong>Mode plusieurs destinataires :</strong> votre contenu sera chiffré séparément pour chaque destinataire, avec un lien unique et ses propres réglages d’expiration et d’accès.
                     </AlertDescription>
                   </Alert>
                 )}
@@ -716,10 +724,10 @@ export default function CreatePage() {
               {formData.multiRecipient && (
                 <div className="space-y-4">
                   <div>
-                    <Label className="text-base font-medium">Recipients</Label>
+                    <Label className="text-base font-medium">Destinataires</Label>
                     <div className="flex gap-2 mt-2">
                       <Input
-                        placeholder="Recipient name (e.g., John, Marketing Team)"
+                        placeholder="Nom du destinataire (ex. : Jean, équipe marketing)"
                         value={newRecipientName}
                         onChange={(e) => setNewRecipientName(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
@@ -763,15 +771,15 @@ export default function CreatePage() {
                                   </SelectTrigger>
                                   <SelectContent>
                                     <SelectItem value="15m">15 minutes</SelectItem>
-                                    <SelectItem value="1h">1 hour</SelectItem>
-                                    <SelectItem value="24h">24 hours</SelectItem>
-                                    <SelectItem value="7d">7 days</SelectItem>
+                                    <SelectItem value="1h">1 heure</SelectItem>
+                                    <SelectItem value="24h">24 heures</SelectItem>
+                                    <SelectItem value="7d">7 jours</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
                               
                               <div>
-                                <Label className="text-sm">Max Views</Label>
+                                <Label className="text-sm">Lectures max</Label>
                                 <Select
                                   value={recipient.maxViews.toString()}
                                   onValueChange={(value) => updateRecipient(recipient.id, { maxViews: parseInt(value) })}
@@ -780,17 +788,17 @@ export default function CreatePage() {
                                     <SelectValue />
                                   </SelectTrigger>
                                   <SelectContent>
-                                    <SelectItem value="1">1 view</SelectItem>
-                                    <SelectItem value="3">3 views</SelectItem>
-                                    <SelectItem value="5">5 views</SelectItem>
-                                    <SelectItem value="10">10 views</SelectItem>
+                                    <SelectItem value="1">1 lecture</SelectItem>
+                                    <SelectItem value="3">3 lectures</SelectItem>
+                                    <SelectItem value="5">5 lectures</SelectItem>
+                                    <SelectItem value="10">10 lectures</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
                             </div>
 
                             <div className="flex items-center justify-between mb-2">
-                              <Label className="text-sm">Require Password</Label>
+                              <Label className="text-sm">Exiger un mot de passe</Label>
                               <Switch
                                 checked={recipient.requirePassword}
                                 onCheckedChange={(checked) => updateRecipient(recipient.id, { requirePassword: checked })}
@@ -800,7 +808,7 @@ export default function CreatePage() {
                             {recipient.requirePassword && (
                               <div className="flex gap-2">
                                 <PasswordInput
-                                  placeholder="Password for this recipient"
+                                  placeholder="Mot de passe pour ce destinataire"
                                   value={recipient.password}
                                   onChange={(e) => updateRecipient(recipient.id, { password: e.target.value })}
                                   className="flex-1 h-8"
@@ -827,7 +835,7 @@ export default function CreatePage() {
               {!formData.multiRecipient && (
                 <>
                   <div>
-                    <Label className="text-base font-medium">Link Type</Label>
+                    <Label className="text-base font-medium">Type de lien</Label>
                     <RadioGroup
                       value={formData.linkType}
                       onValueChange={(value) => setFormData({ ...formData, linkType: value })}
@@ -837,21 +845,21 @@ export default function CreatePage() {
                         <RadioGroupItem value="standard" id="standard" />
                         <Label htmlFor="standard" className="flex items-center gap-2 cursor-pointer">
                           <Link2 className="w-4 h-4" />
-                          Standard links (more secure)
+                          Liens standard (plus sûrs)
                         </Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="shorter" id="shorter" />
                         <Label htmlFor="shorter" className="flex items-center gap-2 cursor-pointer">
                           <Link2 className="w-4 h-4" />
-                          Shorter links (easier to share)
+                          Liens courts (plus faciles à partager)
                         </Label>
                       </div>
                     </RadioGroup>
                     <p className="text-sm text-gray-600 mt-1">
                       {formData.linkType === "standard" 
-                        ? "Standard links use longer, more secure identifiers for maximum security."
-                        : "Shorter links are easier to share but use shorter identifiers (still cryptographically secure)."}
+                        ? "Les liens standard utilisent des identifiants plus longs, pour une sécurité maximale."
+                        : "Les liens courts sont plus faciles à partager, avec des identifiants plus courts (toujours sûrs sur le plan cryptographique)."}
                     </p>
                   </div>
 
@@ -859,8 +867,8 @@ export default function CreatePage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <Label htmlFor="requirePassword">Require Password</Label>
-                        <p className="text-sm text-gray-600">Add an extra layer of security</p>
+                        <Label htmlFor="requirePassword">Exiger un mot de passe</Label>
+                        <p className="text-sm text-gray-600">Ajoutez une couche de sécurité supplémentaire</p>
                       </div>
                       <Switch
                         id="requirePassword"
@@ -871,11 +879,11 @@ export default function CreatePage() {
 
                     {singleRecipientSettings.requirePassword && (
                       <div>
-                        <Label htmlFor="password">Access Password</Label>
+                        <Label htmlFor="password">Mot de passe d’accès</Label>
                         <div className="flex gap-2 mt-1">
                           <PasswordInput
                             id="password"
-                            placeholder="Enter a password to protect this secret"
+                            placeholder="Saisissez un mot de passe pour protéger ce secret"
                             value={singleRecipientSettings.password}
                             onChange={(e) => setSingleRecipientSettings({ ...singleRecipientSettings, password: e.target.value })}
                             required={singleRecipientSettings.requirePassword}
@@ -886,7 +894,7 @@ export default function CreatePage() {
                           </Button>
                         </div>
                         <p className="text-sm text-gray-600 mt-1">
-                          Click the refresh button to generate a secure random password. Use the eye icon to view the password.
+                          Cliquez sur le bouton d’actualisation pour générer un mot de passe aléatoire sécurisé. Utilisez l’icône en forme d’œil pour afficher le mot de passe.
                         </p>
                       </div>
                     )}
@@ -897,7 +905,7 @@ export default function CreatePage() {
               {/* Link Type for Multi-Recipient */}
               {formData.multiRecipient && (
                 <div>
-                  <Label className="text-base font-medium">Link Type</Label>
+                  <Label className="text-base font-medium">Type de lien</Label>
                   <RadioGroup
                     value={formData.linkType}
                     onValueChange={(value) => setFormData({ ...formData, linkType: value })}
@@ -907,21 +915,21 @@ export default function CreatePage() {
                       <RadioGroupItem value="standard" id="standard-multi" />
                       <Label htmlFor="standard-multi" className="flex items-center gap-2 cursor-pointer">
                         <Link2 className="w-4 h-4" />
-                        Standard links (more secure)
+                        Liens standard (plus sûrs)
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="shorter" id="shorter-multi" />
                       <Label htmlFor="shorter-multi" className="flex items-center gap-2 cursor-pointer">
                         <Link2 className="w-4 h-4" />
-                        Shorter links (easier to share)
+                        Liens courts (plus faciles à partager)
                       </Label>
                     </div>
                   </RadioGroup>
                   <p className="text-sm text-gray-600 mt-1">
                     {formData.linkType === "standard" 
-                      ? "Standard links use longer, more secure identifiers for maximum security."
-                      : "Shorter links are easier to share but use shorter identifiers (still cryptographically secure)."}
+                      ? "Les liens standard utilisent des identifiants plus longs, pour une sécurité maximale."
+                      : "Les liens courts sont plus faciles à partager, avec des identifiants plus courts (toujours sûrs sur le plan cryptographique)."}
                   </p>
                 </div>
               )}
@@ -938,12 +946,12 @@ export default function CreatePage() {
                 {isLoading ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    {formData.multiRecipient ? "Creating Secure Links..." : "Creating Secure Link..."}
+                    {formData.multiRecipient ? "Création des liens sécurisés..." : "Création du lien sécurisé..."}
                   </>
                 ) : (
                   <>
                     <Lock className="w-4 h-4" />
-                    {formData.multiRecipient ? "Create Secure Links" : "Create Secure Link"}
+                    {formData.multiRecipient ? "Créer les liens sécurisés" : "Créer le lien sécurisé"}
                     <kbd className="hidden sm:inline-flex items-center gap-0.5 absolute right-3 rounded border border-white/30 bg-white/10 px-1.5 py-0.5 text-[10px] font-medium">
                       {isMac ? "⌘" : "Ctrl"}K
                     </kbd>
@@ -953,7 +961,7 @@ export default function CreatePage() {
 
               <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
                 <Shield className="w-3.5 h-3.5" />
-                End-to-end encrypted. Only recipients can decrypt.
+                Chiffré de bout en bout. Seuls les destinataires peuvent déchiffrer.
               </p>
             </form>
           </CardContent>

@@ -3,26 +3,26 @@
 import { useEffect } from "react"
 
 const funnyMessages = [
-    "🕵️ Well, well, well... what do we have here? A curious developer!",
-    "🤖 Beep boop! You found the secret developer zone. Here's a cookie: 🍪",
-    "🔍 Looking for bugs? The only bug here is your curiosity! 🐛",
-    "👨‍💻 Ah, a fellow code detective! Nothing to see here, move along... or don't, I'm not your boss.",
-    "🎭 Welcome to the theater of the console! Today's performance: 'Much Ado About Nothing'",
-    "🚀 Houston, we have a... developer in the console! All systems normal.",
-    "🧙‍♂️ You've discovered the ancient art of F12! Your wizard level: Apprentice",
-    "🎪 Step right up to the greatest show on Earth: The Console Circus! 🎪",
-    "🕴️ Agent Smith here. You took the red pill, didn't you?",
-    "🦄 Congratulations! You've found the mythical console unicorn! Make a wish! ✨",
-    "🍕 Pizza delivery! Oh wait, wrong window. This is just the console.",
-    "🎮 Achievement unlocked: Console Explorer! +10 Developer XP",
-    "🔮 The console crystal ball shows... absolutely nothing interesting.",
-    "🎯 Bulls-eye! You hit the developer target. Your prize: this message.",
-    "🎨 Welcome to the console art gallery! Today's exhibit: 'Emptiness in JavaScript'",
-    "🏴‍☠️ Ahoy matey! You've found the developer's treasure chest. The treasure is... knowledge!",
-    "🎪 Ladies and gentlemen, presenting the amazing console magician! *pulls rabbit from hat* 🐰",
-    "🌮 Taco 'bout finding the console! Get it? Taco... talk... I'll see myself out.",
-    "🎸 *plays air guitar* Welcome to the console rock concert! The band is... silent.",
-    "🦸‍♂️ With great console power comes great responsibility. Use it wisely, young padawan."
+    "🕵️ Tiens, tiens, tiens… qu’avons-nous là ? Un développeur curieux !",
+    "🤖 Bip boup ! Vous avez trouvé la zone secrète des développeurs. Voici un cookie : 🍪",
+    "🔍 Vous cherchez des bugs ? Le seul bug ici, c’est votre curiosité ! 🐛",
+    "👨‍💻 Ah, un confrère détective du code ! Circulez, il n’y a rien à voir… ou restez, je ne suis pas votre chef.",
+    "🎭 Bienvenue au théâtre de la console ! À l’affiche aujourd’hui : « Beaucoup de bruit pour rien »",
+    "🚀 Houston, nous avons un… développeur dans la console ! Tous les systèmes sont nominaux.",
+    "🧙‍♂️ Vous avez découvert l’art ancestral du F12 ! Votre niveau de magie : apprenti",
+    "🎪 Approchez, approchez ! Voici le plus grand spectacle du monde : le cirque de la console ! 🎪",
+    "🕴️ Ici l’agent Smith. Vous avez pris la pilule rouge, n’est-ce pas ?",
+    "🦄 Félicitations ! Vous avez trouvé la licorne légendaire de la console ! Faites un vœu ! ✨",
+    "🍕 Livraison de pizza ! Ah non, mauvaise fenêtre. Ce n’est que la console.",
+    "🎮 Succès déverrouillé : explorateur de console ! +10 XP développeur",
+    "🔮 La boule de cristal de la console révèle… absolument rien d’intéressant.",
+    "🎯 Dans le mille ! Vous avez touché la cible des développeurs. Votre lot : ce message.",
+    "🎨 Bienvenue à la galerie d’art de la console ! Exposition du jour : « Le vide en JavaScript »",
+    "🏴‍☠️ Ohé, moussaillon ! Vous avez trouvé le coffre au trésor des développeurs. Le trésor, c’est… le savoir !",
+    "🎪 Mesdames et messieurs, voici l’incroyable magicien de la console ! *sort un lapin du chapeau* 🐰",
+    "🌮 Trouver la console, ça ne manque pas de piquant ! Vous l’avez ? Taco… piquant… Bon, je sors.",
+    "🎸 *joue de la air guitar* Bienvenue au concert rock de la console ! Le groupe reste… silencieux.",
+    "🦸‍♂️ Un grand pouvoir sur la console implique de grandes responsabilités. Utilisez-le avec sagesse, jeune padawan."
 ]
 
 export function ConsoleMessage() {
@@ -35,7 +35,7 @@ export function ConsoleMessage() {
             const randomMessage = funnyMessages[Math.floor(Math.random() * funnyMessages.length)]
 
             console.log(`%c${randomMessage}`, 'color: #3b82f6; font-size: 14px; font-weight: bold; padding: 8px;')
-            console.log('%cDELE.TO - Built with ❤️ by Ardd', 'color: #6b7280; font-size: 12px;')
+            console.log('%cDELE.TO - Conçu avec ❤️ par Ardd', 'color: #6b7280; font-size: 12px;')
 
             // Add some ASCII art for extra fun
             console.log(`

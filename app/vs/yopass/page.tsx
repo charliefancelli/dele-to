@@ -6,81 +6,81 @@ import Link from "next/link"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'DELE.TO - Alternative to Yopass for Secure Password Sharing',
-  description: 'DELE.TO is a modern alternative to Yopass with zero-knowledge encryption, password protection, and mobile-first design. Compare features and security.',
+  title: 'DELE.TO - Alternative à Yopass pour le partage sécurisé de mots de passe',
+  description: 'DELE.TO est une alternative moderne à Yopass, avec chiffrement zéro connaissance, protection par mot de passe et conception pensée pour le mobile. Comparez les fonctionnalités et la sécurité.',
   openGraph: {
-    title: 'DELE.TO - Alternative to Yopass for Secure Password Sharing',
-    description: 'Modern alternative to Yopass with zero-knowledge encryption, password protection, and superior user experience.',
+    title: 'DELE.TO - Alternative à Yopass pour le partage sécurisé de mots de passe',
+    description: 'Alternative moderne à Yopass, avec chiffrement zéro connaissance, protection par mot de passe et une expérience utilisateur supérieure.',
     images: ['/SEO.png'],
   },
 }
 
 const comparisonData = [
   {
-    feature: "Client-Side Encryption",
+    feature: "Chiffrement dans le navigateur",
     deleto: true,
     yopass: true,
-    details: "Both use AES-256 encryption in the browser"
+    details: "Les deux utilisent le chiffrement AES-256 dans le navigateur"
   },
   {
-    feature: "Zero-Knowledge Architecture",
+    feature: "Architecture zéro connaissance",
     deleto: true,
     yopass: true,
-    details: "Neither service can access your data"
+    details: "Aucun des deux services ne peut accéder à vos données"
   },
   {
-    feature: "Custom Expiration Times",
+    feature: "Durées d’expiration personnalisées",
     deleto: true,
     yopass: true,
-    details: "Both offer flexible expiration settings"
+    details: "Les deux proposent des réglages d’expiration souples"
   },
   {
-    feature: "View Count Limits",
+    feature: "Limite du nombre de lectures",
     deleto: true,
     yopass: true,
-    details: "Burn-after-reading functionality"
+    details: "Fonction « détruit après lecture »"
   },
   {
-    feature: "Password Protection",
+    feature: "Protection par mot de passe",
     deleto: true,
     yopass: false,
-    details: "DELE.TO adds optional password layer"
+    details: "DELE.TO ajoute une couche de mot de passe en option"
   },
   {
-    feature: "Modern UI/UX",
+    feature: "Interface et expérience modernes",
     deleto: true,
     yopass: false,
-    details: "DELE.TO has more polished interface"
+    details: "DELE.TO propose une interface plus soignée"
   },
   {
-    feature: "Mobile Responsive",
+    feature: "Adapté au mobile",
     deleto: true,
-    yopass: "partial",
-    details: "DELE.TO fully optimized for mobile"
+    yopass: "partiel",
+    details: "DELE.TO est entièrement optimisé pour le mobile"
   },
   {
-    feature: "File Sharing",
+    feature: "Partage de fichiers",
     deleto: "coming-soon",
     yopass: true,
-    details: "Yopass supports file uploads, DELE.TO coming soon"
+    details: "Yopass prend en charge l’envoi de fichiers, DELE.TO à venir"
   },
   {
-    feature: "Self-Hosted Option",
+    feature: "Option auto-hébergée",
     deleto: true,
     yopass: true,
-    details: "Yopass available now, DELE.TO coming soon"
+    details: "Yopass disponible dès maintenant, DELE.TO à venir"
   },
   {
-    feature: "Open Source",
+    feature: "Open source",
     deleto: true,
     yopass: true,
-    details: "Both are open source projects"
+    details: "Les deux sont des projets open source"
   },
   {
-    feature: "Multi-Recipient Sharing",
+    feature: "Partage à plusieurs destinataires",
     deleto: true,
     yopass: false,
-    details: "DELE.TO supports sharing to multiple recipients"
+    details: "DELE.TO permet le partage à plusieurs destinataires"
   }
 ]
 
@@ -92,7 +92,7 @@ export default function YopassComparison() {
           <Link href="/">
             <Button variant="ghost">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
+              Retour à l’accueil
             </Button>
           </Link>
         </div>
@@ -101,11 +101,11 @@ export default function YopassComparison() {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              DELE.TO - Alternative to Yopass
+              DELE.TO - Alternative à Yopass
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Comparing two popular secure password sharing solutions. Both offer client-side encryption, 
-              but which one is right for your needs?
+              Comparaison de deux solutions populaires de partage sécurisé de mots de passe. Les deux proposent le chiffrement dans le navigateur, 
+              mais laquelle répond à vos besoins ?
             </p>
           </div>
 
@@ -119,24 +119,24 @@ export default function YopassComparison() {
                   </div>
                   <div>
                     <CardTitle>DELE.TO</CardTitle>
-                    <CardDescription>Modern, user-focused design</CardDescription>
+                    <CardDescription>Conception moderne, centrée sur l’utilisateur</CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <Badge style={{ backgroundColor: '#D2461E' }} className="text-white">Modern UI</Badge>
-                    <Badge variant="outline">Password Protection</Badge>
+                    <Badge style={{ backgroundColor: '#D2461E' }} className="text-white">Interface moderne</Badge>
+                    <Badge variant="outline">Protection par mot de passe</Badge>
                   </div>
                   <p className="text-sm text-gray-600">
-                    Built with Next.js 14, featuring a polished interface, optional password protection, 
-                    and mobile-first design. Perfect for teams and individuals who value user experience.
+                    Développé avec Next.js 14, avec une interface soignée, une protection par mot de passe en option 
+                    et une conception pensée pour le mobile. Idéal pour les équipes et les particuliers attachés à l’expérience utilisateur.
                   </p>
                   <div className="pt-2">
                     <Link href="/create">
                       <Button style={{ backgroundColor: '#D2461E' }} className="text-white hover:opacity-90">
-                        Try DELE.TO
+                        Essayer DELE.TO
                       </Button>
                     </Link>
                   </div>
@@ -152,24 +152,24 @@ export default function YopassComparison() {
                   </div>
                   <div>
                     <CardTitle>Yopass</CardTitle>
-                    <CardDescription>Established, feature-rich</CardDescription>
+                    <CardDescription>Bien établi, riche en fonctionnalités</CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <Badge className="bg-blue-600">File Sharing</Badge>
-                    <Badge variant="outline">Established</Badge>
+                    <Badge className="bg-blue-600">Partage de fichiers</Badge>
+                    <Badge variant="outline">Bien établi</Badge>
                   </div>
                   <p className="text-sm text-gray-600">
-                    A mature solution with file sharing capabilities and proven track record. 
-                    Great for users who need to share files along with passwords.
+                    Une solution mature, avec partage de fichiers et qui a fait ses preuves. 
+                    Très adaptée aux utilisateurs qui doivent partager des fichiers en plus des mots de passe.
                   </p>
                   <div className="pt-2">
                     <Button variant="outline" asChild>
                       <a href="https://yopass.se" target="_blank" rel="noopener noreferrer">
-                        Visit Yopass
+                        Visiter Yopass
                       </a>
                     </Button>
                   </div>
@@ -181,9 +181,9 @@ export default function YopassComparison() {
           {/* Detailed Comparison Table */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle>Feature Comparison</CardTitle>
+              <CardTitle>Comparaison des fonctionnalités</CardTitle>
               <CardDescription>
-                Side-by-side comparison of key features and capabilities
+                Comparaison côte à côte des fonctionnalités et capacités clés
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -191,10 +191,10 @@ export default function YopassComparison() {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left py-3 px-4 font-medium">Feature</th>
+                      <th className="text-left py-3 px-4 font-medium">Fonctionnalité</th>
                       <th className="text-center py-3 px-4 font-medium">DELE.TO</th>
                       <th className="text-center py-3 px-4 font-medium">Yopass</th>
-                      <th className="text-left py-3 px-4 font-medium">Details</th>
+                      <th className="text-left py-3 px-4 font-medium">Détails</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -207,7 +207,7 @@ export default function YopassComparison() {
                           ) : item.deleto === false ? (
                             <X className="w-5 h-5 text-red-500 mx-auto" />
                           ) : item.deleto === "coming-soon" ? (
-                            <span className="text-sm text-amber-600 font-medium">Soon</span>
+                            <span className="text-sm text-amber-600 font-medium">Bientôt</span>
                           ) : (
                             <span className="text-sm text-yellow-600">{item.deleto}</span>
                           )}
@@ -234,29 +234,29 @@ export default function YopassComparison() {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <Card>
               <CardHeader>
-                <CardTitle style={{ color: '#D2461E' }}>Choose DELE.TO if you:</CardTitle>
+                <CardTitle style={{ color: '#D2461E' }}>Choisissez DELE.TO si vous :</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Want a modern, polished user interface</span>
+                    <span>voulez une interface moderne et soignée</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Need optional password protection</span>
+                    <span>avez besoin d’une protection par mot de passe en option</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Share text-based credentials (file sharing coming soon)</span>
+                    <span>partagez des identifiants au format texte (partage de fichiers à venir)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Value mobile-first design</span>
+                    <span>appréciez une conception pensée pour le mobile</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Want built-in security tips and guidance</span>
+                    <span>voulez des astuces et des conseils de sécurité intégrés</span>
                   </li>
                 </ul>
               </CardContent>
@@ -264,29 +264,29 @@ export default function YopassComparison() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-blue-600">Choose Yopass if you:</CardTitle>
+                <CardTitle className="text-blue-600">Choisissez Yopass si vous :</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Need to share files along with passwords</span>
+                    <span>devez partager des fichiers en plus des mots de passe</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Prefer established, battle-tested solutions</span>
+                    <span>préférez les solutions bien établies et éprouvées</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Don't need additional password protection</span>
+                    <span>n’avez pas besoin d’une protection par mot de passe supplémentaire</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Want a minimalist approach</span>
+                    <span>voulez une approche minimaliste</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Have existing workflows with Yopass</span>
+                    <span>avez déjà des habitudes de travail avec Yopass</span>
                   </li>
                 </ul>
               </CardContent>
@@ -296,31 +296,31 @@ export default function YopassComparison() {
           {/* Security Comparison */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle>Security Analysis</CardTitle>
+              <CardTitle>Analyse de sécurité</CardTitle>
               <CardDescription>
-                Both solutions offer strong security, but with different approaches
+                Les deux solutions offrent une sécurité solide, mais avec des approches différentes
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-semibold mb-3" style={{ color: '#D2461E' }}>DELE.TO Security</h4>
+                  <h4 className="font-semibold mb-3" style={{ color: '#D2461E' }}>Sécurité de DELE.TO</h4>
                   <ul className="space-y-2 text-sm text-gray-600">
-                    <li>• AES-256-GCM client-side encryption</li>
-                    <li>• Keys in URL fragments (never sent to server)</li>
-                    <li>• Optional password protection layer</li>
-                    <li>• Built-in security tips and best practices</li>
-                    <li>• Redis TTL for automatic cleanup</li>
+                    <li>• Chiffrement AES-256-GCM dans le navigateur</li>
+                    <li>• Clés dans le fragment d’URL (jamais envoyées au serveur)</li>
+                    <li>• Couche de protection par mot de passe en option</li>
+                    <li>• Astuces de sécurité et bonnes pratiques intégrées</li>
+                    <li>• TTL Redis pour le nettoyage automatique</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-3 text-blue-600">Yopass Security</h4>
+                  <h4 className="font-semibold mb-3 text-blue-600">Sécurité de Yopass</h4>
                   <ul className="space-y-2 text-sm text-gray-600">
-                    <li>• AES-256 client-side encryption</li>
-                    <li>• Zero-knowledge architecture</li>
-                    <li>• Proven track record and audits</li>
-                    <li>• File encryption capabilities</li>
-                    <li>• Multiple backend storage options</li>
+                    <li>• Chiffrement AES-256 dans le navigateur</li>
+                    <li>• Architecture zéro connaissance</li>
+                    <li>• Fiabilité éprouvée et audits</li>
+                    <li>• Chiffrement des fichiers</li>
+                    <li>• Plusieurs options de stockage backend</li>
                   </ul>
                 </div>
               </div>
@@ -330,24 +330,24 @@ export default function YopassComparison() {
           {/* Final Recommendation */}
           <Card>
             <CardHeader>
-              <CardTitle>Our Recommendation</CardTitle>
+              <CardTitle>Notre recommandation</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <p className="text-gray-600">
-                  Both DELE.TO and Yopass are excellent choices for secure password sharing. Your choice depends on your specific needs:
+                  DELE.TO et Yopass sont deux excellents choix pour le partage sécurisé de mots de passe. Votre choix dépend de vos besoins précis :
                 </p>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="p-4 rounded-lg" style={{ backgroundColor: '#FDF2F2', borderColor: '#D2461E', borderWidth: '1px' }}>
-                    <h4 className="font-semibold mb-2" style={{ color: '#8B1A00' }}>For Modern Teams</h4>
+                    <h4 className="font-semibold mb-2" style={{ color: '#8B1A00' }}>Pour les équipes modernes</h4>
                     <p className="text-sm" style={{ color: '#B91C1C' }}>
-                      Choose DELE.TO for its polished interface, mobile optimization, and additional security features like password protection.
+                      Choisissez DELE.TO pour son interface soignée, son optimisation mobile et ses fonctions de sécurité supplémentaires, comme la protection par mot de passe.
                     </p>
                   </div>
                   <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h4 className="font-semibold mb-2 text-blue-900">For File Sharing</h4>
+                    <h4 className="font-semibold mb-2 text-blue-900">Pour le partage de fichiers</h4>
                     <p className="text-sm text-blue-800">
-                      Choose Yopass if you need to share files along with passwords or prefer a more established solution.
+                      Choisissez Yopass si vous devez partager des fichiers en plus des mots de passe ou si vous préférez une solution mieux établie.
                     </p>
                   </div>
                 </div>
@@ -358,7 +358,7 @@ export default function YopassComparison() {
           <div className="text-center mt-12">
             <Link href="/create">
               <Button size="lg" style={{ backgroundColor: '#D2461E' }} className="text-white hover:opacity-90">
-                Try DELE.TO Now
+                Essayer DELE.TO maintenant
               </Button>
             </Link>
           </div>

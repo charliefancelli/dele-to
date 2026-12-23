@@ -6,93 +6,93 @@ import Link from "next/link"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'DELE.TO - Alternative to PrivateBin',
-  description: 'DELE.TO offers modern zero-knowledge security as an alternative to PrivateBin. Compare client-side encryption, password protection, and user experience.',
+  title: 'DELE.TO - Alternative à PrivateBin',
+  description: 'DELE.TO offre une sécurité zéro connaissance moderne comme alternative à PrivateBin. Comparez le chiffrement dans le navigateur, la protection par mot de passe et l’expérience utilisateur.',
   openGraph: {
-    title: 'DELE.TO - Alternative to PrivateBin',
-    description: 'Modern alternative to PrivateBin with zero-knowledge encryption, password protection, and superior user experience.',
+    title: 'DELE.TO - Alternative à PrivateBin',
+    description: 'Alternative moderne à PrivateBin, avec chiffrement zéro connaissance, protection par mot de passe et une expérience utilisateur supérieure.',
     images: ['/SEO.png'],
   },
 }
 
 const comparisonData = [
   {
-    feature: "Client-Side Encryption",
+    feature: "Chiffrement dans le navigateur",
     deleto: true,
     privatebin: true,
-    details: "Both use AES-256 encryption in the browser"
+    details: "Les deux utilisent le chiffrement AES-256 dans le navigateur"
   },
   {
-    feature: "Zero-Knowledge Architecture",
+    feature: "Architecture zéro connaissance",
     deleto: true,
     privatebin: true,
-    details: "Neither service can access your data"
+    details: "Aucun des deux services ne peut accéder à vos données"
   },
   {
-    feature: "Custom Expiration Times",
+    feature: "Durées d’expiration personnalisées",
     deleto: true,
     privatebin: true,
-    details: "Both offer flexible expiration settings"
+    details: "Les deux proposent des réglages d’expiration souples"
   },
   {
-    feature: "View Count Limits",
+    feature: "Limite du nombre de lectures",
     deleto: true,
     privatebin: true,
-    details: "Burn-after-reading functionality in both"
+    details: "Fonction « détruit après lecture » dans les deux"
   },
   {
-    feature: "Password Protection",
+    feature: "Protection par mot de passe",
     deleto: true,
     privatebin: true,
-    details: "Both offer optional password protection"
+    details: "Les deux proposent une protection par mot de passe en option"
   },
   {
-    feature: "Modern UI/UX",
+    feature: "Interface et expérience modernes",
     deleto: true,
     privatebin: false,
-    details: "DELE.TO has more modern, polished interface"
+    details: "DELE.TO propose une interface plus moderne et plus soignée"
   },
   {
-    feature: "Mobile Responsive",
+    feature: "Adapté au mobile",
     deleto: true,
-    privatebin: "partial",
-    details: "DELE.TO fully optimized for mobile"
+    privatebin: "partiel",
+    details: "DELE.TO est entièrement optimisé pour le mobile"
   },
   {
-    feature: "File Sharing",
+    feature: "Partage de fichiers",
     deleto: "coming-soon",
     privatebin: true,
-    details: "PrivateBin supports file uploads, DELE.TO coming soon"
+    details: "PrivateBin prend en charge l’envoi de fichiers, DELE.TO à venir"
   },
   {
-    feature: "Syntax Highlighting",
+    feature: "Coloration syntaxique",
     deleto: false,
     privatebin: true,
-    details: "PrivateBin offers code syntax highlighting"
+    details: "PrivateBin propose la coloration syntaxique du code"
   },
   {
-    feature: "Self-Hosted Option",
+    feature: "Option auto-hébergée",
     deleto: true,
     privatebin: true,
-    details: "PrivateBin available now, DELE.TO coming soon"
+    details: "PrivateBin disponible dès maintenant, DELE.TO à venir"
   },
   {
-    feature: "Open Source",
+    feature: "Open source",
     deleto: true,
     privatebin: true,
-    details: "Both are open source projects"
+    details: "Les deux sont des projets open source"
   },
   {
-    feature: "Multi-Recipient Sharing",
+    feature: "Partage à plusieurs destinataires",
     deleto: true,
     privatebin: false,
-    details: "DELE.TO supports sharing to multiple recipients"
+    details: "DELE.TO permet le partage à plusieurs destinataires"
   },
   {
-    feature: "Discussion Feature",
+    feature: "Fonction de discussion",
     deleto: false,
     privatebin: true,
-    details: "PrivateBin allows comments on pastes"
+    details: "PrivateBin permet de commenter les pastes"
   }
 ]
 
@@ -104,7 +104,7 @@ export default function PrivateBinComparison() {
           <Link href="/">
             <Button variant="ghost">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
+              Retour à l’accueil
             </Button>
           </Link>
         </div>
@@ -113,11 +113,11 @@ export default function PrivateBinComparison() {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              DELE.TO - Alternative to PrivateBin
+              DELE.TO - Alternative à PrivateBin
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Comparing two zero-knowledge secure sharing solutions. Both offer client-side encryption, 
-              but they serve different use cases and audiences.
+              Comparaison de deux solutions de partage sécurisé à zéro connaissance. Les deux proposent le chiffrement dans le navigateur, 
+              mais elles répondent à des usages et à des publics différents.
             </p>
           </div>
 
@@ -126,14 +126,14 @@ export default function PrivateBinComparison() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-green-900">
                 <Shield className="w-5 h-5" />
-                Both Are Zero-Knowledge Secure
+                Les deux offrent une sécurité zéro connaissance
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-green-800">
-                Both <strong>DELE.TO</strong> and <strong>PrivateBin</strong> use client-side encryption with zero-knowledge architecture.
-                Your data is encrypted in your browser before being sent to the server, ensuring maximum privacy.
-                The choice comes down to features, user experience, and intended use case.
+                <strong>DELE.TO</strong> et <strong>PrivateBin</strong> utilisent tous deux le chiffrement dans le navigateur avec une architecture zéro connaissance.
+                Vos données sont chiffrées dans votre navigateur avant d’être envoyées au serveur, ce qui garantit une confidentialité maximale.
+                Le choix dépend des fonctionnalités, de l’expérience utilisateur et de l’usage prévu.
               </p>
             </CardContent>
           </Card>
@@ -148,24 +148,24 @@ export default function PrivateBinComparison() {
                   </div>
                   <div>
                     <CardTitle>DELE.TO</CardTitle>
-                    <CardDescription>Modern, user-focused secret sharing</CardDescription>
+                    <CardDescription>Partage de secrets moderne, centré sur l’utilisateur</CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <Badge style={{ backgroundColor: '#D2461E' }} className="text-white">Modern UI</Badge>
-                    <Badge variant="outline">Password Protection</Badge>
+                    <Badge style={{ backgroundColor: '#D2461E' }} className="text-white">Interface moderne</Badge>
+                    <Badge variant="outline">Protection par mot de passe</Badge>
                   </div>
                   <p className="text-sm text-gray-600">
-                    Built with Next.js 14, featuring a polished interface, optional password protection, 
-                    and mobile-first design. Perfect for sharing credentials and sensitive text.
+                    Développé avec Next.js 14, avec une interface soignée, une protection par mot de passe en option 
+                    et une conception pensée pour le mobile. Idéal pour partager des identifiants et du texte sensible.
                   </p>
                   <div className="pt-2">
                     <Link href="/create">
                       <Button style={{ backgroundColor: '#D2461E' }} className="text-white hover:opacity-90">
-                        Try DELE.TO
+                        Essayer DELE.TO
                       </Button>
                     </Link>
                   </div>
@@ -181,24 +181,24 @@ export default function PrivateBinComparison() {
                   </div>
                   <div>
                     <CardTitle>PrivateBin</CardTitle>
-                    <CardDescription>Developer-focused pastebin</CardDescription>
+                    <CardDescription>Pastebin pour développeurs</CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <Badge className="bg-gray-600">Code Sharing</Badge>
-                    <Badge variant="outline">Self-Hosted</Badge>
+                    <Badge className="bg-gray-600">Partage de code</Badge>
+                    <Badge variant="outline">Auto-hébergé</Badge>
                   </div>
                   <p className="text-sm text-gray-600">
-                    A minimalist, open-source pastebin with syntax highlighting, file sharing, 
-                    and discussion features. Great for developers and code sharing.
+                    Un pastebin minimaliste et open source, avec coloration syntaxique, partage de fichiers 
+                    et fonctions de discussion. Très adapté aux développeurs et au partage de code.
                   </p>
                   <div className="pt-2">
                     <Button variant="outline" asChild>
                       <a href="https://privatebin.info" target="_blank" rel="noopener noreferrer">
-                        Visit PrivateBin
+                        Visiter PrivateBin
                       </a>
                     </Button>
                   </div>
@@ -210,9 +210,9 @@ export default function PrivateBinComparison() {
           {/* Detailed Comparison Table */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle>Feature Comparison</CardTitle>
+              <CardTitle>Comparaison des fonctionnalités</CardTitle>
               <CardDescription>
-                Side-by-side comparison of key features and capabilities
+                Comparaison côte à côte des fonctionnalités et capacités clés
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -220,10 +220,10 @@ export default function PrivateBinComparison() {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left py-3 px-4 font-medium">Feature</th>
+                      <th className="text-left py-3 px-4 font-medium">Fonctionnalité</th>
                       <th className="text-center py-3 px-4 font-medium">DELE.TO</th>
                       <th className="text-center py-3 px-4 font-medium">PrivateBin</th>
-                      <th className="text-left py-3 px-4 font-medium">Details</th>
+                      <th className="text-left py-3 px-4 font-medium">Détails</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -236,7 +236,7 @@ export default function PrivateBinComparison() {
                           ) : item.deleto === false ? (
                             <X className="w-5 h-5 text-red-500 mx-auto" />
                           ) : item.deleto === "coming-soon" ? (
-                            <span className="text-sm text-amber-600 font-medium">Soon</span>
+                            <span className="text-sm text-amber-600 font-medium">Bientôt</span>
                           ) : (
                             <span className="text-sm text-yellow-600">{item.deleto}</span>
                           )}
@@ -262,62 +262,62 @@ export default function PrivateBinComparison() {
           {/* Security Deep Dive */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle>Security Architecture Comparison</CardTitle>
+              <CardTitle>Comparaison des architectures de sécurité</CardTitle>
               <CardDescription>
-                Both platforms offer excellent zero-knowledge security
+                Les deux plateformes offrent une excellente sécurité zéro connaissance
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-4">
-                  <h4 className="font-semibold text-lg" style={{ color: '#D2461E' }}>DELE.TO: Modern Zero-Knowledge</h4>
+                  <h4 className="font-semibold text-lg" style={{ color: '#D2461E' }}>DELE.TO : zéro connaissance moderne</h4>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
                       <div className="w-6 h-6 rounded-full text-white text-xs flex items-center justify-center font-bold" style={{ backgroundColor: '#D2461E' }}>1</div>
                       <div>
-                        <p className="font-medium">Browser generates AES-256-GCM key</p>
-                        <p className="text-sm text-gray-600">Cryptographically secure key generation</p>
+                        <p className="font-medium">Le navigateur génère une clé AES-256-GCM</p>
+                        <p className="text-sm text-gray-600">Génération de clé cryptographiquement sûre</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <div className="w-6 h-6 rounded-full text-white text-xs flex items-center justify-center font-bold" style={{ backgroundColor: '#D2461E' }}>2</div>
                       <div>
-                        <p className="font-medium">Data encrypted client-side</p>
-                        <p className="text-sm text-gray-600">Your data never leaves your device unencrypted</p>
+                        <p className="font-medium">Données chiffrées dans le navigateur</p>
+                        <p className="text-sm text-gray-600">Vos données ne quittent jamais votre appareil sans être chiffrées</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <div className="w-6 h-6 rounded-full text-white text-xs flex items-center justify-center font-bold" style={{ backgroundColor: '#D2461E' }}>3</div>
                       <div>
-                        <p className="font-medium">Key stays in URL fragment</p>
-                        <p className="text-sm text-gray-600">Server never receives the encryption key</p>
+                        <p className="font-medium">La clé reste dans le fragment d’URL</p>
+                        <p className="text-sm text-gray-600">Le serveur ne reçoit jamais la clé de chiffrement</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="font-semibold text-lg text-gray-600">PrivateBin: Proven Zero-Knowledge</h4>
+                  <h4 className="font-semibold text-lg text-gray-600">PrivateBin : zéro connaissance éprouvée</h4>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
                       <div className="w-6 h-6 bg-gray-600 rounded-full text-white text-xs flex items-center justify-center font-bold">1</div>
                       <div>
-                        <p className="font-medium">AES-256 client-side encryption</p>
-                        <p className="text-sm text-gray-600">Established encryption in browser</p>
+                        <p className="font-medium">Chiffrement AES-256 dans le navigateur</p>
+                        <p className="text-sm text-gray-600">Chiffrement éprouvé dans le navigateur</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <div className="w-6 h-6 bg-gray-600 rounded-full text-white text-xs flex items-center justify-center font-bold">2</div>
                       <div>
-                        <p className="font-medium">Zero-knowledge architecture</p>
-                        <p className="text-sm text-gray-600">Server cannot access plaintext data</p>
+                        <p className="font-medium">Architecture zéro connaissance</p>
+                        <p className="text-sm text-gray-600">Le serveur ne peut pas accéder aux données en clair</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <div className="w-6 h-6 bg-gray-600 rounded-full text-white text-xs flex items-center justify-center font-bold">3</div>
                       <div>
-                        <p className="font-medium">Open-source transparency</p>
-                        <p className="text-sm text-gray-600">Code auditable and self-hostable</p>
+                        <p className="font-medium">Transparence de l’open source</p>
+                        <p className="text-sm text-gray-600">Code auditable et auto-hébergeable</p>
                       </div>
                     </div>
                   </div>
@@ -330,29 +330,29 @@ export default function PrivateBinComparison() {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <Card>
               <CardHeader>
-                <CardTitle style={{ color: '#D2461E' }}>Choose DELE.TO if you:</CardTitle>
+                <CardTitle style={{ color: '#D2461E' }}>Choisissez DELE.TO si vous :</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Want a modern, polished user interface</span>
+                    <span>voulez une interface moderne et soignée</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Share passwords and credentials primarily</span>
+                    <span>partagez surtout des mots de passe et des identifiants</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Value mobile-first design and UX</span>
+                    <span>appréciez une conception et une expérience pensées pour le mobile</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Need built-in security guidance</span>
+                    <span>avez besoin de conseils de sécurité intégrés</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Prefer hosted solutions over self-hosting</span>
+                    <span>préférez les solutions hébergées à l’auto-hébergement</span>
                   </li>
                 </ul>
               </CardContent>
@@ -360,29 +360,29 @@ export default function PrivateBinComparison() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-gray-600">Choose PrivateBin if you:</CardTitle>
+                <CardTitle className="text-gray-600">Choisissez PrivateBin si vous :</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Share code snippets with syntax highlighting</span>
+                    <span>partagez des extraits de code avec coloration syntaxique</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Need file sharing capabilities</span>
+                    <span>avez besoin du partage de fichiers</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Want discussion/comment features</span>
+                    <span>voulez des fonctions de discussion et de commentaire</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Prefer self-hosted solutions</span>
+                    <span>préférez les solutions auto-hébergées</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Value open-source transparency</span>
+                    <span>appréciez la transparence de l’open source</span>
                   </li>
                 </ul>
               </CardContent>
@@ -392,24 +392,24 @@ export default function PrivateBinComparison() {
           {/* Final Recommendation */}
           <Card>
             <CardHeader>
-              <CardTitle>Our Recommendation</CardTitle>
+              <CardTitle>Notre recommandation</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <p className="text-gray-600">
-                  Both DELE.TO and PrivateBin are excellent zero-knowledge solutions. Your choice depends on your primary use case:
+                  DELE.TO et PrivateBin sont deux excellentes solutions zéro connaissance. Votre choix dépend de votre usage principal :
                 </p>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="p-4 rounded-lg" style={{ backgroundColor: '#FDF2F2', borderColor: '#D2461E', borderWidth: '1px' }}>
-                    <h4 className="font-semibold mb-2" style={{ color: '#8B1A00' }}>For Password Sharing</h4>
+                    <h4 className="font-semibold mb-2" style={{ color: '#8B1A00' }}>Pour le partage de mots de passe</h4>
                     <p className="text-sm" style={{ color: '#B91C1C' }}>
-                      Choose DELE.TO for its modern interface, mobile optimization, and focus on secure credential sharing.
+                      Choisissez DELE.TO pour son interface moderne, son optimisation mobile et sa spécialisation dans le partage sécurisé d’identifiants.
                     </p>
                   </div>
                   <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                    <h4 className="font-semibold mb-2 text-gray-900">For Code & File Sharing</h4>
+                    <h4 className="font-semibold mb-2 text-gray-900">Pour le partage de code et de fichiers</h4>
                     <p className="text-sm text-gray-800">
-                      Choose PrivateBin if you need syntax highlighting, file sharing.
+                      Choisissez PrivateBin si vous avez besoin de la coloration syntaxique, du partage de fichiers.
                     </p>
                   </div>
                 </div>
@@ -420,7 +420,7 @@ export default function PrivateBinComparison() {
           <div className="text-center mt-12">
             <Link href="/create">
               <Button size="lg" style={{ backgroundColor: '#D2461E' }} className="text-white hover:opacity-90">
-                Try DELE.TO for Secure Sharing
+                Essayer DELE.TO pour un partage sécurisé
               </Button>
             </Link>
           </div>

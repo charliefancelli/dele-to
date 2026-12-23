@@ -7,36 +7,36 @@ import { Button } from "@/components/ui/button"
 
 export const accessTips = [
     {
-        title: "Verify the Sender",
-        description: "Confirm this link came from a trusted source through a separate communication channel before accessing."
+        title: "Vérifiez l’expéditeur",
+        description: "Avant d’ouvrir ce lien, confirmez par un autre canal de communication qu’il provient d’une source de confiance."
     },
     {
-        title: "Use a Secure Environment",
-        description: "Access sensitive shares from a private device on a trusted network, not public computers or WiFi."
+        title: "Utilisez un environnement sûr",
+        description: "Ouvrez les partages sensibles depuis un appareil personnel et un réseau de confiance, jamais depuis un ordinateur ou un Wi-Fi public."
     },
     {
-        title: "Clear After Use",
-        description: "Clear your browser history and clipboard after accessing to remove traces of the root secret."
+        title: "Effacez vos traces",
+        description: "Après la lecture, videz l’historique du navigateur et le presse-papiers pour ne laisser aucune trace du secret racine."
     },
     {
-        title: "Act Quickly",
-        description: "Access the content promptly as it may have a short expiration time or limited view count."
+        title: "Ne tardez pas",
+        description: "Consultez le contenu rapidement : sa durée de vie peut être courte ou son nombre de lectures limité."
     },
     {
-        title: "Don't Share the Link",
-        description: "This complete URL contains the root secret. Never forward it to others or post it anywhere."
+        title: "Ne partagez pas le lien",
+        description: "L’URL complète contient le secret racine. Ne la transférez à personne et ne la publiez nulle part."
     },
     {
-        title: "Save Securely",
-        description: "If you need to save the content, use a secure password manager or encrypted storage, not plain text files."
+        title: "Conservez en lieu sûr",
+        description: "Si vous devez conserver le contenu, utilisez un gestionnaire de mots de passe ou un stockage chiffré, pas un fichier texte en clair."
     },
     {
-        title: "Watch for Phishing",
-        description: "Verify the domain matches the expected DELE.TO instance. Attackers may create fake lookalikes."
+        title: "Attention à l’hameçonnage",
+        description: "Vérifiez que le domaine correspond bien à l’instance DELE.TO attendue. Des attaquants peuvent créer des copies trompeuses."
     },
     {
-        title: "One-Time Access",
-        description: "Many shares are set to 'burn after reading' - they'll be permanently destroyed after you view them."
+        title: "Accès unique",
+        description: "De nombreux partages sont « détruits après lecture » : ils disparaissent définitivement une fois consultés."
     }
 ]
 
@@ -77,7 +77,7 @@ export function AccessTips() {
                 <Lightbulb className="h-5 w-5 mt-0.5 flex-shrink-0 text-red-600" />
                 <div className="flex-1">
                     <div className="flex items-center justify-between">
-                        <h4 className="font-semibold text-sm text-red-900">💡 Access Tip: {currentTip.title}</h4>
+                        <h4 className="font-semibold text-sm text-red-900">💡 Conseil d’accès : {currentTip.title}</h4>
                         <div className="flex items-center gap-2">
                             <Button
                                 type="button"
@@ -85,9 +85,9 @@ export function AccessTips() {
                                 size="sm"
                                 onClick={getNewTip}
                                 className="h-6 px-2 text-xs hover:opacity-80 text-red-600"
-                                aria-label="Get new access tip"
+                                aria-label="Afficher un autre conseil d’accès"
                             >
-                                New Tip
+                                Autre conseil
                             </Button>
                             <Button
                                 type="button"
@@ -95,8 +95,8 @@ export function AccessTips() {
                                 size="sm"
                                 onClick={dismissTip}
                                 className="h-6 w-6 p-0 hover:opacity-80 text-red-600"
-                                aria-label="Dismiss tip"
-                                title="Dismiss tip"
+                                aria-label="Masquer le conseil"
+                                title="Masquer le conseil"
                             >
                                 <X className="h-3 w-3" aria-hidden="true" />
                             </Button>
