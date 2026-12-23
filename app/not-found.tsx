@@ -8,81 +8,81 @@ import Link from "next/link"
 
 const notFoundMessages = [
   {
-    title: "Poof! It's gone.",
-    description: "Just like your burnable links, this page has self-destructed.",
-    buttonText: "Back to safety →",
+    title: "Pouf ! Disparue.",
+    description: "Comme vos liens éphémères, cette page s’est autodétruite.",
+    buttonText: "Retourner en lieu sûr →",
     emoji: "💨"
   },
   {
-    title: "This link has already burned.",
-    description: "We'd show you the page, but it's already reduced to digital ashes.",
-    buttonText: "Generate a new one",
+    title: "Ce lien a déjà brûlé.",
+    description: "Nous vous montrerions bien la page, mais elle est déjà réduite en cendres numériques.",
+    buttonText: "En générer un nouveau",
     emoji: "🔥"
   },
   {
-    title: "Erase complete.",
-    description: "You found a 404 — which means the page has been wiped clean.",
-    buttonText: "Undo? Just kidding.",
+    title: "Effacement terminé.",
+    description: "Vous avez trouvé une 404 : la page a donc été effacée sans laisser de trace.",
+    buttonText: "Annuler ? On plaisante.",
     emoji: "🗑️"
   },
   {
-    title: "One-time view… used up.",
-    description: "This page was meant to be seen once, and someone beat you to it.",
-    buttonText: "Start over",
+    title: "Lecture unique… déjà utilisée.",
+    description: "Cette page ne devait être vue qu’une fois, et quelqu’un vous a devancé.",
+    buttonText: "Recommencer",
     emoji: "⏳"
   },
   {
-    title: "File Shredded.",
-    description: "We triple-checked. The bits are gone. The bytes are gone. Even the crumbs are gone.",
-    buttonText: "Back to DELE.TO",
+    title: "Fichier broyé.",
+    description: "Nous avons vérifié trois fois. Plus de bits. Plus d’octets. Même plus de miettes.",
+    buttonText: "Retourner sur DELE.TO",
     emoji: "🪓"
   },
   {
-    title: "This page expired… a long time ago.",
-    description: "We'd retrieve it, but it's somewhere in the great /dev/null in the sky.",
-    buttonText: "Find something still alive →",
+    title: "Cette page a expiré… il y a bien longtemps.",
+    description: "Nous irions bien la chercher, mais elle repose quelque part dans le grand /dev/null céleste.",
+    buttonText: "Trouver quelque chose d’encore vivant →",
     emoji: "⌛"
   },
   {
-    title: "Your request has been securely shredded.",
-    description: "Congratulations, you've stumbled upon a 404-grade secure deletion.",
-    buttonText: "Try again",
+    title: "Votre requête a été broyée en toute sécurité.",
+    description: "Félicitations, vous venez de tomber sur une suppression sécurisée de niveau 404.",
+    buttonText: "Réessayer",
     emoji: "🗜️"
   },
   {
-    title: "Self-destruct sequence complete.",
-    description: "You missed it. It was glorious. There were sparks. There was smoke.",
-    buttonText: "Generate a new link",
+    title: "Séquence d’autodestruction terminée.",
+    description: "Vous l’avez manquée. C’était grandiose. Il y avait des étincelles. Il y avait de la fumée.",
+    buttonText: "Générer un nouveau lien",
     emoji: "💣"
   },
   {
-    title: "Access revoked.",
-    description: "Either the link burned, or it never existed. We'll never tell.",
-    buttonText: "Return home",
+    title: "Accès révoqué.",
+    description: "Soit le lien a brûlé, soit il n’a jamais existé. Nous ne le dirons jamais.",
+    buttonText: "Retourner à l’accueil",
     emoji: "🔒"
   },
   {
-    title: "Erased beyond recovery.",
-    description: "Not even forensic data recovery could help you here.",
-    buttonText: "Clean start",
+    title: "Effacée sans retour possible.",
+    description: "Même une récupération de données par des experts n’y pourrait rien.",
+    buttonText: "Repartir de zéro",
     emoji: "🧹"
   },
   {
-    title: "Digital ashes remain.",
-    description: "The data? Gone. The URL? Gone. Your curiosity? Still here.",
-    buttonText: "Back to DELE.TO",
+    title: "Il ne reste que des cendres numériques.",
+    description: "Les données ? Disparues. L’URL ? Disparue. Votre curiosité ? Toujours là.",
+    buttonText: "Retourner sur DELE.TO",
     emoji: "🌫️"
   },
   {
-    title: "Mission scrubbed.",
-    description: "Page was here. Now it's gone. Mission success.",
-    buttonText: "Restart mission",
+    title: "Mission annulée.",
+    description: "La page était là. Elle n’y est plus. Mission accomplie.",
+    buttonText: "Relancer la mission",
     emoji: "🛰️"
   },
   {
-    title: "Link went up in smoke.",
-    description: "It was here one moment… ...and gone faster than your internet provider's promises.",
-    buttonText: "Home base",
+    title: "Le lien est parti en fumée.",
+    description: "Il était là il y a un instant… puis il a disparu plus vite que les promesses de votre fournisseur d’accès.",
+    buttonText: "Retourner à la base",
     emoji: "💨"
   }
 ]
@@ -105,7 +105,7 @@ export default function NotFound() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600 mx-auto mb-4"></div>
-          <p>Loading...</p>
+          <p>Chargement…</p>
         </div>
       </div>
     )
@@ -144,15 +144,15 @@ export default function NotFound() {
               <Link href="/create" className="w-full">
                 <Button variant="outline" size="lg" className="w-full">
                   <Plus className="w-4 h-4 mr-2" />
-                  Create New Share
+                  Créer un partage
                 </Button>
               </Link>
             </div>
 
             <div className="mt-8 p-4 rounded-lg bg-red-50 border border-red-600">
               <p className="text-sm text-red-700">
-                <strong>Lost?</strong> Don't worry, your secrets are still safe. 
-                This page just followed DELE.TO's philosophy and self-destructed.
+                <strong>Perdu ?</strong> Pas d’inquiétude, vos secrets sont toujours en sécurité.
+                Cette page a simplement suivi la philosophie de DELE.TO : elle s’est autodétruite.
               </p>
             </div>
           </CardContent>

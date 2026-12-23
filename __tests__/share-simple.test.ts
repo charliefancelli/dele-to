@@ -109,7 +109,7 @@ describe('Share capability authorization', () => {
   it('rejects malformed client-derived read capabilities', async () => {
     const created = await createShare(1, 'too-short')
 
-    expect(created).toEqual({ success: false, error: 'Invalid read capability' })
+    expect(created).toEqual({ success: false, error: 'Capacité de lecture invalide' })
     expect(mockShares.size).toBe(0)
   })
 
@@ -203,9 +203,9 @@ describe('Share password protection', () => {
     const created = await createProtectedShare('correct horse')
 
     await expect(shareActions.getSecureShare(created.id, undefined, created.readCapability))
-      .resolves.toEqual({ success: false, error: 'Password required' })
+      .resolves.toEqual({ success: false, error: 'Mot de passe requis' })
     await expect(shareActions.getSecureShare(created.id, 'wrong', created.readCapability))
-      .resolves.toEqual({ success: false, error: 'Incorrect password' })
+      .resolves.toEqual({ success: false, error: 'Mot de passe incorrect' })
     expect(mockShares.get(`share:${created.id}`).currentViews).toBe(0)
 
     await expect(shareActions.getSecureShare(created.id, 'correct horse', created.readCapability))

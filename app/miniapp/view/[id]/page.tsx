@@ -31,16 +31,16 @@ export default function MiniAppViewPage() {
           <Link href="/miniapp">
             <Button variant="ghost">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to MiniApp Home
+              Retourner à l’accueil de la MiniApp
             </Button>
           </Link>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>View Secure Share</CardTitle>
+            <CardTitle>Consulter un partage sécurisé</CardTitle>
             <CardDescription>
-              Access encrypted content with client-side AES-256 decryption
+              Accédez au contenu chiffré, avec un déchiffrement AES-256 dans votre navigateur
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -48,22 +48,22 @@ export default function MiniAppViewPage() {
               <Alert>
                 <Key className="w-4 h-4" />
                 <AlertDescription>
-                  <strong>MiniApp Mode:</strong> Content is decrypted client-side in your browser. 
-                  The server never has access to your encryption keys or plaintext data.
+                  <strong>Mode MiniApp :</strong> le contenu est déchiffré dans votre navigateur.
+                  Le serveur n’a jamais accès à vos clés de chiffrement ni à vos données en clair.
                 </AlertDescription>
               </Alert>
               
               <div className="text-center">
                 <p className="text-gray-600 mb-4">
-                  Share ID: <code className="bg-gray-100 px-2 py-1 rounded">{params.id}</code>
+                  Identifiant du partage : <code className="bg-gray-100 px-2 py-1 rounded">{params.id}</code>
                 </p>
                 <p className="text-gray-600">
-                  This is a simplified version for the Farcaster MiniApp. 
-                  Visit the full site for complete functionality.
+                  Ceci est une version simplifiée pour la MiniApp Farcaster.
+                  Rendez-vous sur le site complet pour toutes les fonctionnalités.
                 </p>
                 <Link href={`/view/${params.id}`} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" className="mt-2">
-                    Open Full Version
+                    Ouvrir la version complète
                   </Button>
                 </Link>
               </div>

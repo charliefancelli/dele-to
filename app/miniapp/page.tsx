@@ -21,20 +21,20 @@ export default function MiniAppPage() {
                             </div>
                         </div>
                         <h1 className="text-4xl font-bold text-gray-900 mb-2">DELE.TO</h1>
-                        <p className="text-sm text-gray-500 italic mb-6">From Latin dēlētō — "erase, destroy."</p>
+                        <p className="text-sm text-gray-500 italic mb-6">Du latin dēlētō : « effacer, détruire ».</p>
                         <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
-                            Share sensitive credentials and secrets securely with client-side AES-256 encryption, zero-knowledge
-                            architecture, and automatic self-destruction.
+                            Partagez vos identifiants et secrets sensibles en toute sécurité : chiffrement AES-256 dans votre
+                            navigateur, architecture zéro connaissance et autodestruction automatique.
                         </p>
                         <div className="flex gap-4 justify-center">
                             <Link href="/create">
                                 <Button size="lg" style={{ backgroundColor: '#D2461E' }} className="hover:opacity-90 text-white">
-                                    Share Securely
+                                    Partager en sécurité
                                 </Button>
                             </Link>
                             <Link href="/about">
                                 <Button variant="outline" size="lg">
-                                    Learn More
+                                    En savoir plus
                                 </Button>
                             </Link>
                         </div>
@@ -50,9 +50,9 @@ export default function MiniAppPage() {
                                 <div className="p-2 bg-green-100 rounded-lg w-fit">
                                     <Lock className="w-6 h-6 text-green-600" />
                                 </div>
-                                <CardTitle>Client-Side AES-256</CardTitle>
+                                <CardTitle>AES-256 dans votre navigateur</CardTitle>
                                 <CardDescription>
-                                    Your data is encrypted with AES-256-GCM in your browser before it ever leaves your device
+                                    Vos données sont chiffrées en AES-256-GCM dans votre navigateur avant de quitter votre appareil
                                 </CardDescription>
                             </CardHeader>
                         </Card>
@@ -62,9 +62,9 @@ export default function MiniAppPage() {
                                 <div className="p-2 bg-orange-100 rounded-lg w-fit">
                                     <Clock className="w-6 h-6 text-orange-600" />
                                 </div>
-                                <CardTitle>Auto-Expiration</CardTitle>
+                                <CardTitle>Expiration automatique</CardTitle>
                                 <CardDescription>
-                                    Set custom expiration times or view limits with automatic destruction in Redis
+                                    Choisissez une durée d’expiration ou un nombre de lectures : la destruction est automatique dans Redis
                                 </CardDescription>
                             </CardHeader>
                         </Card>
@@ -74,9 +74,9 @@ export default function MiniAppPage() {
                                 <div className="p-2 bg-purple-100 rounded-lg w-fit">
                                     <Key className="w-6 h-6 text-purple-600" />
                                 </div>
-                                <CardTitle>Zero-Knowledge</CardTitle>
+                                <CardTitle>Zéro connaissance</CardTitle>
                                 <CardDescription>
-                                    Encryption keys are never sent to our servers - they're embedded in the URL fragment
+                                    Les clés de chiffrement ne sont jamais envoyées à nos serveurs : elles sont intégrées au fragment de l’URL
                                 </CardDescription>
                             </CardHeader>
                         </Card>
@@ -87,7 +87,7 @@ export default function MiniAppPage() {
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Server className="w-6 h-6" />
-                                    How It Works
+                                    Comment ça marche
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="text-left space-y-4">
@@ -96,9 +96,9 @@ export default function MiniAppPage() {
                                         1
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold">Client-Side Encryption</h4>
+                                        <h4 className="font-semibold">Chiffrement dans votre navigateur</h4>
                                         <p className="text-gray-600">
-                                            AES-256 key is generated in your browser and your data is encrypted locally
+                                            Une clé AES-256 est générée dans votre navigateur et vos données sont chiffrées localement
                                         </p>
                                     </div>
                                 </div>
@@ -107,9 +107,9 @@ export default function MiniAppPage() {
                                         2
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold">Secure Storage</h4>
+                                        <h4 className="font-semibold">Stockage sécurisé</h4>
                                         <p className="text-gray-600">
-                                            Only encrypted data is stored in Redis with automatic expiration - no keys stored
+                                            Seules les données chiffrées sont stockées dans Redis, avec expiration automatique. Aucune clé n’est conservée
                                         </p>
                                     </div>
                                 </div>
@@ -118,9 +118,9 @@ export default function MiniAppPage() {
                                         3
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold">Key in URL Fragment</h4>
+                                        <h4 className="font-semibold">Clé dans le fragment de l’URL</h4>
                                         <p className="text-gray-600">
-                                            Decryption key is embedded in URL fragment (#) and never sent to our servers
+                                            La clé de déchiffrement est intégrée au fragment de l’URL (#) et n’est jamais envoyée à nos serveurs
                                         </p>
                                     </div>
                                 </div>
@@ -129,9 +129,9 @@ export default function MiniAppPage() {
                                         4
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold">Client-Side Decryption</h4>
+                                        <h4 className="font-semibold">Déchiffrement dans le navigateur du destinataire</h4>
                                         <p className="text-gray-600">
-                                            Recipient's browser decrypts the data locally - server never sees plaintext
+                                            Le navigateur du destinataire déchiffre les données localement : le serveur ne voit jamais le contenu en clair
                                         </p>
                                     </div>
                                 </div>
@@ -141,10 +141,10 @@ export default function MiniAppPage() {
 
                     <div className="mt-16 text-center">
                         <div className="rounded-lg p-6 max-w-2xl mx-auto" style={{ backgroundColor: '#FDF2F2', borderColor: '#D2461E', borderWidth: '1px' }}>
-                            <h3 className="text-lg font-semibold mb-2" style={{ color: '#8B1A00' }}>Zero-Knowledge Architecture</h3>
+                            <h3 className="text-lg font-semibold mb-2" style={{ color: '#8B1A00' }}>Architecture zéro connaissance</h3>
                             <p style={{ color: '#B91C1C' }}>
-                                We never have access to your encryption keys or plaintext data. Everything is encrypted/decrypted in your
-                                browser using the Web Crypto API.
+                                Nous n’avons jamais accès à vos clés de chiffrement ni à vos données en clair. Tout est chiffré et
+                                déchiffré dans votre navigateur, avec la Web Crypto API.
                             </p>
                         </div>
                     </div>

@@ -6,11 +6,11 @@ import Link from "next/link"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'DELE.TO - Alternative to Yopass, PasswordPusher, PrivateBin & OneTimeSecret',
-  description: 'DELE.TO is the modern alternative to popular secure sharing tools. Zero-knowledge encryption, password protection, and superior UX.',
+  title: 'DELE.TO - Alternative à Yopass, PasswordPusher, PrivateBin et OneTimeSecret',
+  description: 'DELE.TO est l’alternative moderne aux outils de partage sécurisé les plus connus. Chiffrement zéro connaissance, protection par mot de passe et expérience utilisateur supérieure.',
   openGraph: {
-    title: 'DELE.TO - Alternative to Popular Password Sharing Tools',
-    description: 'Modern alternative to Yopass, PasswordPusher, PrivateBin, OneTimeSecret and other secure sharing tools with zero-knowledge security.',
+    title: 'DELE.TO - Alternative aux outils de partage de mots de passe les plus connus',
+    description: 'Alternative moderne à Yopass, PasswordPusher, PrivateBin, OneTimeSecret et aux autres outils de partage sécurisé, avec une sécurité zéro connaissance.',
     images: ['/SEO.png'],
   },
 }
@@ -18,92 +18,92 @@ export const metadata: Metadata = {
 const alternatives = [
   {
     name: "DELE.TO",
-    description: "Modern zero-knowledge password sharing with client-side encryption",
+    description: "Partage de mots de passe moderne, à zéro connaissance, avec chiffrement dans le navigateur",
     icon: Flame,
     color: "#D2461E",
-    features: ["Zero-knowledge", "Client-side encryption", "Multi-recipient sharing", "Password protection", "Modern UI", "Mobile-first"],
-    pricing: "Free",
-    security: "Excellent",
-    usability: "Excellent",
+    features: ["Zéro connaissance", "Chiffrement dans le navigateur", "Partage à plusieurs destinataires", "Protection par mot de passe", "Interface moderne", "Pensé pour le mobile"],
+    pricing: "Gratuit",
+    security: "Excellente",
+    usability: "Excellente",
     openSource: true,
     selfHosted: true,
-    pros: ["True zero-knowledge architecture", "Multi-recipient sharing", "Modern, intuitive interface", "Optional password protection", "Mobile optimized"],
-    cons: ["File sharing coming soon"],
-    bestFor: "Teams prioritizing privacy and user experience"
+    pros: ["Véritable architecture zéro connaissance", "Partage à plusieurs destinataires", "Interface moderne et intuitive", "Protection par mot de passe en option", "Optimisé pour le mobile"],
+    cons: ["Partage de fichiers à venir"],
+    bestFor: "les équipes qui privilégient la confidentialité et l’expérience utilisateur"
   },
   {
     name: "Yopass",
-    description: "Established secure sharing with file support",
+    description: "Partage sécurisé bien établi, avec prise en charge des fichiers",
     icon: Shield,
     color: "#2563eb",
-    features: ["Client-side encryption", "File sharing", "Open source", "Self-hosted", "Established"],
-    pricing: "Free",
-    security: "Excellent",
-    usability: "Good",
+    features: ["Chiffrement dans le navigateur", "Partage de fichiers", "Open source", "Auto-hébergé", "Bien établi"],
+    pricing: "Gratuit",
+    security: "Excellente",
+    usability: "Bonne",
     openSource: true,
     selfHosted: true,
-    pros: ["File sharing support", "Proven track record", "Active development", "Multiple deployment options"],
-    cons: ["Basic UI", "No password protection", "Limited mobile optimization"],
-    bestFor: "Users needing file sharing with passwords"
+    pros: ["Prise en charge du partage de fichiers", "Fiabilité éprouvée", "Développement actif", "Plusieurs options de déploiement"],
+    cons: ["Interface basique", "Pas de protection par mot de passe", "Optimisation mobile limitée"],
+    bestFor: "les utilisateurs qui doivent partager des fichiers avec des mots de passe"
   },
   {
     name: "PasswordPusher",
-    description: "Feature-rich sharing with API access",
+    description: "Partage riche en fonctionnalités, avec accès API",
     icon: Lock,
     color: "#7c3aed",
-    features: ["Server-side encryption", "File sharing", "API access", "URL sharing", "Extensive features"],
-    pricing: "Free / Paid",
-    security: "Good",
-    usability: "Good",
+    features: ["Chiffrement côté serveur", "Partage de fichiers", "Accès API", "Partage d’URL", "Fonctionnalités étendues"],
+    pricing: "Gratuit / Payant",
+    security: "Bonne",
+    usability: "Bonne",
     openSource: true,
     selfHosted: true,
-    pros: ["Rich feature set", "API access", "File and URL sharing", "Good documentation"],
-    cons: ["Server-side encryption", "Not zero-knowledge", "Complex interface"],
-    bestFor: "Organizations needing API integration and file sharing"
+    pros: ["Large éventail de fonctionnalités", "Accès API", "Partage de fichiers et d’URL", "Bonne documentation"],
+    cons: ["Chiffrement côté serveur", "Pas de zéro connaissance", "Interface complexe"],
+    bestFor: "les organisations qui ont besoin d’une intégration API et du partage de fichiers"
   },
   {
     name: "PrivateBin",
-    description: "Developer-focused pastebin with zero-knowledge encryption",
+    description: "Pastebin pour développeurs, avec chiffrement zéro connaissance",
     icon: Code,
     color: "#6b7280",
-    features: ["Zero-knowledge", "Code sharing", "Syntax highlighting", "File sharing", "Discussion"],
-    pricing: "Free",
-    security: "Excellent",
-    usability: "Good",
+    features: ["Zéro connaissance", "Partage de code", "Coloration syntaxique", "Partage de fichiers", "Discussion"],
+    pricing: "Gratuit",
+    security: "Excellente",
+    usability: "Bonne",
     openSource: true,
     selfHosted: true,
-    pros: ["Zero-knowledge architecture", "Syntax highlighting", "File sharing", "Discussion features"],
-    cons: ["Basic UI", "Developer-focused", "Limited mobile optimization"],
-    bestFor: "Developers sharing code snippets and files"
+    pros: ["Architecture zéro connaissance", "Coloration syntaxique", "Partage de fichiers", "Fonctions de discussion"],
+    cons: ["Interface basique", "Destiné aux développeurs", "Optimisation mobile limitée"],
+    bestFor: "les développeurs qui partagent des extraits de code et des fichiers"
   },
   {
     name: "OneTimeSecret",
-    description: "Enterprise-focused with API and compliance features",
+    description: "Orienté entreprise, avec API et fonctions de conformité",
     icon: AlertTriangle,
     color: "#3b82f6",
-    features: ["Server-side encryption", "API access", "Custom domains", "Compliance", "Enterprise"],
-    pricing: "Free / Paid",
-    security: "Good",
-    usability: "Good",
+    features: ["Chiffrement côté serveur", "Accès API", "Domaines personnalisés", "Conformité", "Entreprise"],
+    pricing: "Gratuit / Payant",
+    security: "Bonne",
+    usability: "Bonne",
     openSource: true,
     selfHosted: true,
-    pros: ["API access", "Custom domains", "Compliance features", "Enterprise support"],
-    cons: ["Server-side encryption", "Not zero-knowledge", "Paid features"],
-    bestFor: "Enterprises needing API integration and compliance"
+    pros: ["Accès API", "Domaines personnalisés", "Fonctions de conformité", "Support entreprise"],
+    cons: ["Chiffrement côté serveur", "Pas de zéro connaissance", "Fonctionnalités payantes"],
+    bestFor: "les entreprises qui ont besoin d’une intégration API et de conformité"
   }
 ]
 
 const comparisonMatrix = [
-  { feature: "Multi-Recipient Sharing", deleto: true, yopass: false, passwordpusher: false, privatebin: false, onetimesecret: false },
-  { feature: "Zero-Knowledge", deleto: true, yopass: true, passwordpusher: false, privatebin: true, onetimesecret: false },
-  { feature: "Client-Side Encryption", deleto: true, yopass: true, passwordpusher: false, privatebin: true, onetimesecret: false },
-  { feature: "Password Protection", deleto: true, yopass: false, passwordpusher: false, privatebin: true, onetimesecret: true },
-  { feature: "File Sharing", deleto: "coming-soon", yopass: true, passwordpusher: true, privatebin: true, onetimesecret: false },
-  { feature: "API Access", deleto: false, yopass: false, passwordpusher: true, privatebin: false, onetimesecret: true },
-  { feature: "Self-Hosted", deleto: true, yopass: true, passwordpusher: true, privatebin: true, onetimesecret: true },
-  { feature: "Open Source", deleto: true, yopass: true, passwordpusher: true, privatebin: true, onetimesecret: true },
-  { feature: "Mobile Optimized", deleto: true, yopass: false, passwordpusher: false, privatebin: false, onetimesecret: false },
-  { feature: "Syntax Highlighting", deleto: false, yopass: false, passwordpusher: false, privatebin: true, onetimesecret: false },
+  { feature: "Partage à plusieurs destinataires", deleto: true, yopass: false, passwordpusher: false, privatebin: false, onetimesecret: false },
+  { feature: "Zéro connaissance", deleto: true, yopass: true, passwordpusher: false, privatebin: true, onetimesecret: false },
+  { feature: "Chiffrement dans le navigateur", deleto: true, yopass: true, passwordpusher: false, privatebin: true, onetimesecret: false },
+  { feature: "Protection par mot de passe", deleto: true, yopass: false, passwordpusher: false, privatebin: true, onetimesecret: true },
+  { feature: "Partage de fichiers", deleto: "coming-soon", yopass: true, passwordpusher: true, privatebin: true, onetimesecret: false },
+  { feature: "Accès API", deleto: false, yopass: false, passwordpusher: true, privatebin: false, onetimesecret: true },
+  { feature: "Auto-hébergé", deleto: true, yopass: true, passwordpusher: true, privatebin: true, onetimesecret: true },
+  { feature: "Open source", deleto: true, yopass: true, passwordpusher: true, privatebin: true, onetimesecret: true },
+  { feature: "Optimisé pour le mobile", deleto: true, yopass: false, passwordpusher: false, privatebin: false, onetimesecret: false },
+  { feature: "Coloration syntaxique", deleto: false, yopass: false, passwordpusher: false, privatebin: true, onetimesecret: false },
 ]
 
 export default function AlternativesPage() {
@@ -114,7 +114,7 @@ export default function AlternativesPage() {
           <Link href="/">
             <Button variant="ghost">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
+              Retour à l’accueil
             </Button>
           </Link>
         </div>
@@ -123,11 +123,11 @@ export default function AlternativesPage() {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              DELE.TO - Alternative to Popular Password Sharing Tools
+              DELE.TO - Alternative aux outils de partage de mots de passe les plus connus
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Compare the top 5 secure password sharing tools. Find the perfect solution
-              for your security needs, team size, and technical requirements.
+              Comparez les 5 meilleurs outils de partage sécurisé de mots de passe. Trouvez la solution idéale
+              pour vos besoins de sécurité, la taille de votre équipe et vos contraintes techniques.
             </p>
           </div>
 
@@ -147,7 +147,7 @@ export default function AlternativesPage() {
                           <CardTitle className="text-lg">{alt.name}</CardTitle>
                           {alt.name === "DELE.TO" && (
                             <Badge style={{ backgroundColor: '#D2461E' }} className="text-white text-xs">
-                              Recommended
+                              Recommandé
                             </Badge>
                           )}
                         </div>
@@ -167,36 +167,36 @@ export default function AlternativesPage() {
 
                       <div className="space-y-2">
                         <div className="flex justify-between items-center">
-                          <span className="text-xs font-medium">Security:</span>
+                          <span className="text-xs font-medium">Sécurité :</span>
                           <span className={`text-xs font-medium ${
-                            alt.security === 'Excellent' ? 'text-green-600' :
-                            alt.security === 'Good' ? 'text-blue-600' : 'text-yellow-600'
+                            alt.security === 'Excellente' ? 'text-green-600' :
+                            alt.security === 'Bonne' ? 'text-blue-600' : 'text-yellow-600'
                           }`}>
                             {alt.security}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-xs font-medium">Usability:</span>
+                          <span className="text-xs font-medium">Ergonomie :</span>
                           <span className={`text-xs font-medium ${
-                            alt.usability === 'Excellent' ? 'text-green-600' : 'text-blue-600'
+                            alt.usability === 'Excellente' ? 'text-green-600' : 'text-blue-600'
                           }`}>
                             {alt.usability}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-xs font-medium">Price:</span>
+                          <span className="text-xs font-medium">Prix :</span>
                           <span className="text-xs text-gray-600 dark:text-gray-400">{alt.pricing}</span>
                         </div>
                       </div>
 
                       <div className="text-xs text-gray-600 dark:text-gray-400 border-t pt-2">
-                        <strong>Best for:</strong> {alt.bestFor}
+                        <strong>Idéal pour :</strong> {alt.bestFor}
                       </div>
 
                       {alt.name === "DELE.TO" && (
                         <Link href="/create">
                           <Button size="sm" style={{ backgroundColor: '#D2461E' }} className="w-full text-white hover:opacity-90">
-                            Try Now
+                            Essayer maintenant
                           </Button>
                         </Link>
                       )}
@@ -210,7 +210,7 @@ export default function AlternativesPage() {
           {/* Additional Alternatives */}
           <div className="mb-12">
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-              Additional Alternatives
+              Autres alternatives
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {alternatives.slice(3).map((alt, index) => {
@@ -242,30 +242,30 @@ export default function AlternativesPage() {
 
                         <div className="space-y-2">
                           <div className="flex justify-between items-center">
-                            <span className="text-xs font-medium">Security:</span>
+                            <span className="text-xs font-medium">Sécurité :</span>
                             <span className={`text-xs font-medium ${
-                              alt.security === 'Excellent' ? 'text-green-600' :
-                              alt.security === 'Good' ? 'text-blue-600' : 'text-yellow-600'
+                              alt.security === 'Excellente' ? 'text-green-600' :
+                              alt.security === 'Bonne' ? 'text-blue-600' : 'text-yellow-600'
                             }`}>
                               {alt.security}
                             </span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="text-xs font-medium">Usability:</span>
+                            <span className="text-xs font-medium">Ergonomie :</span>
                             <span className={`text-xs font-medium ${
-                              alt.usability === 'Excellent' ? 'text-green-600' : 'text-blue-600'
+                              alt.usability === 'Excellente' ? 'text-green-600' : 'text-blue-600'
                             }`}>
                               {alt.usability}
                             </span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="text-xs font-medium">Price:</span>
+                            <span className="text-xs font-medium">Prix :</span>
                             <span className="text-xs text-gray-600 dark:text-gray-400">{alt.pricing}</span>
                           </div>
                         </div>
 
                         <div className="text-xs text-gray-600 dark:text-gray-400 border-t pt-2">
-                          <strong>Best for:</strong> {alt.bestFor}
+                          <strong>Idéal pour :</strong> {alt.bestFor}
                         </div>
                       </div>
                     </CardContent>
@@ -278,9 +278,9 @@ export default function AlternativesPage() {
           {/* Detailed Comparison Matrix */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle>Feature Comparison Matrix</CardTitle>
+              <CardTitle>Tableau comparatif des fonctionnalités</CardTitle>
               <CardDescription>
-                Compare key features across all major secure sharing platforms
+                Comparez les fonctionnalités clés des principales plateformes de partage sécurisé
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -288,7 +288,7 @@ export default function AlternativesPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left py-3 px-2 font-medium">Feature</th>
+                      <th className="text-left py-3 px-2 font-medium">Fonctionnalité</th>
                       <th className="text-center py-3 px-2 font-medium">DELE.TO</th>
                       <th className="text-center py-3 px-2 font-medium">Yopass</th>
                       <th className="text-center py-3 px-2 font-medium">PasswordPusher</th>
@@ -306,7 +306,7 @@ export default function AlternativesPage() {
                           ) : row.deleto === false ? (
                             <X className="w-4 h-4 text-red-500 mx-auto" />
                           ) : row.deleto === "coming-soon" ? (
-                            <span className="text-xs text-amber-600 font-medium">Soon</span>
+                            <span className="text-xs text-amber-600 font-medium">Bientôt</span>
                           ) : (
                             <X className="w-4 h-4 text-red-500 mx-auto" />
                           )}
@@ -323,7 +323,7 @@ export default function AlternativesPage() {
                           ) : row.privatebin === false ? (
                             <X className="w-4 h-4 text-red-500 mx-auto" />
                           ) : row.privatebin === "coming-soon" ? (
-                            <span className="text-xs text-amber-600 font-medium">Soon</span>
+                            <span className="text-xs text-amber-600 font-medium">Bientôt</span>
                           ) : (
                             <X className="w-4 h-4 text-red-500 mx-auto" />
                           )}
@@ -334,7 +334,7 @@ export default function AlternativesPage() {
                           ) : row.onetimesecret === false ? (
                             <X className="w-4 h-4 text-red-500 mx-auto" />
                           ) : row.onetimesecret === "coming-soon" ? (
-                            <span className="text-xs text-amber-600 font-medium">Soon</span>
+                            <span className="text-xs text-amber-600 font-medium">Bientôt</span>
                           ) : (
                             <X className="w-4 h-4 text-red-500 mx-auto" />
                           )}
@@ -351,17 +351,17 @@ export default function AlternativesPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             <Card>
               <CardHeader>
-                <CardTitle className="text-green-600">🏢 For Businesses</CardTitle>
+                <CardTitle className="text-green-600">🏢 Pour les entreprises</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div>
-                    <p className="font-medium">Best Choice: DELE.TO</p>
-                    <p className="text-sm text-gray-600">Zero-knowledge security with professional UI</p>
+                    <p className="font-medium">Meilleur choix : DELE.TO</p>
+                    <p className="text-sm text-gray-600">Sécurité zéro connaissance et interface professionnelle</p>
                   </div>
                   <div>
-                    <p className="font-medium">Alternative: OneTimeSecret</p>
-                    <p className="text-sm text-gray-600">If you need API access and enterprise features</p>
+                    <p className="font-medium">Alternative : OneTimeSecret</p>
+                    <p className="text-sm text-gray-600">Si vous avez besoin d’un accès API et de fonctionnalités entreprise</p>
                   </div>
                 </div>
               </CardContent>
@@ -369,17 +369,17 @@ export default function AlternativesPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-blue-600">👨‍💻 For Developers</CardTitle>
+                <CardTitle className="text-blue-600">👨‍💻 Pour les développeurs</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div>
-                    <p className="font-medium">Best Choice: PrivateBin</p>
-                    <p className="text-sm text-gray-600">Zero-knowledge with code sharing features</p>
+                    <p className="font-medium">Meilleur choix : PrivateBin</p>
+                    <p className="text-sm text-gray-600">Zéro connaissance, avec des fonctions de partage de code</p>
                   </div>
                   <div>
-                    <p className="font-medium">Alternative: DELE.TO</p>
-                    <p className="text-sm text-gray-600">For maximum security and modern interface</p>
+                    <p className="font-medium">Alternative : DELE.TO</p>
+                    <p className="text-sm text-gray-600">Pour une sécurité maximale et une interface moderne</p>
                   </div>
                 </div>
               </CardContent>
@@ -387,19 +387,19 @@ export default function AlternativesPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-purple-600">👤 For Personal Use</CardTitle>
+                <CardTitle className="text-purple-600">👤 Pour un usage personnel</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <div>
-                    <p className="font-medium">Best Choice: DELE.TO</p>
+                    <p className="font-medium">Meilleur choix : DELE.TO</p>
                     <p className="text-sm text-gray-600">
-                      Perfect balance of security and usability
+                      Équilibre parfait entre sécurité et ergonomie
                     </p>
                   </div>
                   <div>
-                    <p className="font-medium">Alternative: PrivateBin</p>
-                    <p className="text-sm text-gray-600">For zero-knowledge sharing with file support</p>
+                    <p className="font-medium">Alternative : PrivateBin</p>
+                    <p className="text-sm text-gray-600">Pour un partage zéro connaissance avec prise en charge des fichiers</p>
                   </div>
                 </div>
               </CardContent>
@@ -409,15 +409,15 @@ export default function AlternativesPage() {
           {/* Security Comparison */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle>Security Model Comparison</CardTitle>
+              <CardTitle>Comparaison des modèles de sécurité</CardTitle>
               <CardDescription>
-                Understanding how each platform handles your sensitive data
+                Comprendre comment chaque plateforme traite vos données sensibles
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-semibold mb-4 text-green-600">Zero-Knowledge (Most Secure)</h4>
+                  <h4 className="font-semibold mb-4 text-green-600">Zéro connaissance (le plus sûr)</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <div className="p-1 rounded-full" style={{ backgroundColor: '#D2461E' }}>
@@ -425,7 +425,7 @@ export default function AlternativesPage() {
                       </div>
                       <div>
                         <p className="font-medium">DELE.TO</p>
-                        <p className="text-sm text-gray-600">Client-side AES-256-GCM encryption</p>
+                        <p className="text-sm text-gray-600">Chiffrement AES-256-GCM dans le navigateur</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
@@ -434,7 +434,7 @@ export default function AlternativesPage() {
                       </div>
                       <div>
                         <p className="font-medium">Yopass</p>
-                        <p className="text-sm text-gray-600">Client-side AES encryption</p>
+                        <p className="text-sm text-gray-600">Chiffrement AES dans le navigateur</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
@@ -443,14 +443,14 @@ export default function AlternativesPage() {
                       </div>
                       <div>
                         <p className="font-medium">PrivateBin</p>
-                        <p className="text-sm text-gray-600">Zero-knowledge pastebin encryption</p>
+                        <p className="text-sm text-gray-600">Pastebin à chiffrement zéro connaissance</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h4 className="font-semibold mb-4 text-yellow-600">Server-Side Encryption</h4>
+                  <h4 className="font-semibold mb-4 text-yellow-600">Chiffrement côté serveur</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <div className="p-1 bg-purple-600 rounded-full">
@@ -458,7 +458,7 @@ export default function AlternativesPage() {
                       </div>
                       <div>
                         <p className="font-medium">PasswordPusher</p>
-                        <p className="text-sm text-gray-600">Server receives plaintext, then encrypts</p>
+                        <p className="text-sm text-gray-600">Le serveur reçoit le texte en clair, puis le chiffre</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
@@ -467,7 +467,7 @@ export default function AlternativesPage() {
                       </div>
                       <div>
                         <p className="font-medium">OneTimeSecret</p>
-                        <p className="text-sm text-gray-600">Server-side encryption with passphrase</p>
+                        <p className="text-sm text-gray-600">Chiffrement côté serveur avec phrase secrète</p>
                       </div>
                     </div>
                   </div>
@@ -479,7 +479,7 @@ export default function AlternativesPage() {
           {/* Final Recommendation */}
           <Card>
             <CardHeader>
-              <CardTitle>Why Choose DELE.TO?</CardTitle>
+              <CardTitle>Pourquoi choisir DELE.TO ?</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-3 gap-6">
@@ -487,27 +487,27 @@ export default function AlternativesPage() {
                   <div className="p-3 rounded-full mx-auto mb-3 w-fit" style={{ backgroundColor: '#D2461E' }}>
                     <Shield className="w-8 h-8 text-white" />
                   </div>
-                  <h4 className="font-semibold mb-2">Maximum Security</h4>
+                  <h4 className="font-semibold mb-2">Sécurité maximale</h4>
                   <p className="text-sm text-gray-600">
-                    True zero-knowledge architecture with client-side AES-256-GCM encryption
+                    Véritable architecture zéro connaissance, avec chiffrement AES-256-GCM dans le navigateur
                   </p>
                 </div>
                 <div className="text-center">
                   <div className="p-3 rounded-full mx-auto mb-3 w-fit" style={{ backgroundColor: '#D2461E' }}>
                     <Zap className="w-8 h-8 text-white" />
                   </div>
-                  <h4 className="font-semibold mb-2">Modern Experience</h4>
+                  <h4 className="font-semibold mb-2">Expérience moderne</h4>
                   <p className="text-sm text-gray-600">
-                    Built with Next.js 14, featuring a polished, mobile-first interface
+                    Développé avec Next.js 14, avec une interface soignée et pensée pour le mobile
                   </p>
                 </div>
                 <div className="text-center">
                   <div className="p-3 rounded-full mx-auto mb-3 w-fit" style={{ backgroundColor: '#D2461E' }}>
                     <Lock className="w-8 h-8 text-white" />
                   </div>
-                  <h4 className="font-semibold mb-2">Extra Protection</h4>
+                  <h4 className="font-semibold mb-2">Protection supplémentaire</h4>
                   <p className="text-sm text-gray-600">
-                    Optional password protection and built-in security guidance
+                    Protection par mot de passe en option et conseils de sécurité intégrés
                   </p>
                 </div>
               </div>
@@ -517,7 +517,7 @@ export default function AlternativesPage() {
           <div className="text-center mt-12">
             <Link href="/create">
               <Button size="lg" style={{ backgroundColor: '#D2461E' }} className="text-white hover:opacity-90">
-                Try DELE.TO - The Secure Choice
+                Essayer DELE.TO - Le choix de la sécurité
               </Button>
             </Link>
           </div>

@@ -18,7 +18,7 @@ interface PasswordInputProps {
 
 export function PasswordInput({ 
   id, 
-  placeholder = "Enter password", 
+  placeholder = "Saisissez le mot de passe", 
   value, 
   onChange, 
   required = false,
@@ -59,7 +59,7 @@ export function PasswordInput({
           <Eye className="h-4 w-4 text-gray-400 hover:text-gray-600" />
         )}
         <span className="sr-only">
-          {showPassword ? "Hide password" : "Show password"}
+          {showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
         </span>
       </Button>
     </div>

@@ -7,60 +7,60 @@ import { Button } from "@/components/ui/button"
 
 export const securityTips = [
   {
-    title: "Practice Data Compartmentalization",
-    description: "Send usernames, passwords, and server locations in separate secure shares to limit exposure if one is compromised."
+    title: "Cloisonnez vos données",
+    description: "Envoyez identifiants, mots de passe et adresses de serveurs dans des partages sécurisés distincts, pour limiter l’exposition si l’un d’eux est compromis."
   },
   {
-    title: "Stagger Your Deliveries",
-    description: "Share login credentials in multiple parts - username first, then password, then server details with different expiration times."
+    title: "Échelonnez vos envois",
+    description: "Partagez les accès en plusieurs fois : l’identifiant d’abord, puis le mot de passe, puis les détails du serveur, avec des durées d’expiration différentes."
   },
   {
-    title: "Use Layered Distribution",
-    description: "Send the secure link through one channel (email) and notify about it through another (SMS or Slack)."
+    title: "Multipliez les canaux",
+    description: "Envoyez le lien sécurisé par un canal (e-mail) et prévenez le destinataire par un autre (SMS ou Slack)."
   },
   {
-    title: "Implement Time-Based Isolation",
-    description: "Set shorter expiration for passwords (15 minutes) and longer for less sensitive information like usernames."
+    title: "Adaptez la durée à la sensibilité",
+    description: "Choisissez une expiration courte pour les mots de passe (15 minutes) et plus longue pour les informations moins sensibles, comme les identifiants."
   },
   {
-    title: "Verify Before You Share",
-    description: "Confirm the recipient's identity through a separate communication channel before sending any secure links."
+    title: "Vérifiez avant de partager",
+    description: "Confirmez l’identité du destinataire par un autre canal de communication avant d’envoyer un lien sécurisé."
   },
   {
-    title: "Enable Burn-After-Reading",
-    description: "Set max views to 1 for highly sensitive data to ensure automatic destruction after the first access."
+    title: "Activez la destruction après lecture",
+    description: "Limitez à 1 lecture les données très sensibles : le secret est détruit automatiquement après le premier accès."
   },
   {
-    title: "Add Password Barriers",
-    description: "Enable password protection for critical credentials, creating an additional authentication layer."
+    title: "Ajoutez un mot de passe",
+    description: "Activez la protection par mot de passe pour les accès critiques : vous ajoutez une couche d’authentification."
   },
   {
-    title: "Minimize Information Density",
-    description: "Share only essential details. Break complex credentials into smaller, isolated components across multiple shares."
+    title: "Limitez la quantité d’informations",
+    description: "Ne partagez que l’essentiel. Répartissez les accès complexes en éléments plus petits et isolés, sur plusieurs partages."
   },
   {
-    title: "Use Contextual Titles",
-    description: "Add descriptive titles like 'DB Username - Prod' or 'API Key - Staging' to help recipients identify content safely."
+    title: "Donnez des titres explicites",
+    description: "Ajoutez un titre descriptif, comme « Identifiant BDD - Prod » ou « Clé API - Staging », pour aider le destinataire à identifier le contenu sans risque."
   },
   {
-    title: "Coordinate Access Windows",
-    description: "Inform recipients when you've shared something so they can access it promptly before expiration."
+    title: "Prévenez le destinataire",
+    description: "Prévenez le destinataire dès que vous avez partagé un secret, pour qu’il le consulte avant l’expiration."
   },
   {
-    title: "Avoid Network Exposure",
-    description: "Create and access secure shares from trusted networks, never from public WiFi or shared computers."
+    title: "Évitez les réseaux exposés",
+    description: "Créez et consultez vos partages sécurisés depuis un réseau de confiance, jamais depuis un Wi-Fi public ou un ordinateur partagé."
   },
   {
-    title: "Clean Digital Traces",
-    description: "The complete share URL contains the root secret. Clear it from browser history and clipboard after use."
+    title: "Effacez vos traces",
+    description: "L’URL complète du partage contient le secret racine. Effacez-la de l’historique du navigateur et du presse-papiers après usage."
   },
   {
-    title: "Separate Authentication Factors",
-    description: "For multi-factor setups, share passwords and 2FA backup codes in completely separate, time-staggered shares."
+    title: "Séparez les facteurs d’authentification",
+    description: "Pour une authentification à plusieurs facteurs, partagez les mots de passe et les codes de secours 2FA dans des partages distincts, envoyés à des moments différents."
   },
   {
-    title: "Use Progressive Disclosure",
-    description: "Share general access info first, then specific credentials only after confirming the recipient received the first part."
+    title: "Divulguez progressivement",
+    description: "Partagez d’abord les informations d’accès générales, puis les accès précis une fois que le destinataire a confirmé avoir reçu la première partie."
   }
 ]
 
@@ -100,7 +100,7 @@ export function SecurityTips() {
         <Lightbulb className="h-4 w-4 mt-0.5 flex-shrink-0 text-gray-600 dark:text-gray-400" />
         <div className="flex-1">
           <div className="flex items-center justify-between">
-            <h4 className="font-medium text-xs text-gray-800 dark:text-gray-200">Security Tip: {currentTip.title}</h4>
+            <h4 className="font-medium text-xs text-gray-800 dark:text-gray-200">Conseil de sécurité : {currentTip.title}</h4>
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -109,7 +109,7 @@ export function SecurityTips() {
                 onClick={getNewTip}
                 className="h-5 px-1 text-xs hover:opacity-80 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
               >
-                New Tip
+                Autre conseil
               </Button>
               <Button
                 type="button"

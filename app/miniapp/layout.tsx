@@ -4,8 +4,8 @@ import { GeistMono } from 'geist/font/mono'
 import '../globals.css'
 
 export const metadata: Metadata = {
-    title: 'DELE.TO MiniApp | Secure Credential Sharing',
-    description: 'Secure credential sharing with client-side AES-256 encryption - Farcaster MiniApp',
+    title: 'DELE.TO MiniApp | Partage sécurisé d’identifiants',
+    description: 'Partage sécurisé d’identifiants, chiffrés en AES-256 dans votre navigateur - MiniApp Farcaster',
     icons: {
         icon: '/favicon.ico',
     },
@@ -21,7 +21,7 @@ export default function MiniAppLayout({
     children: React.ReactNode
 }>) {
     return (
-        <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+        <html lang="fr" className={`${GeistSans.variable} ${GeistMono.variable}`}>
             <head />
             <body className={`min-h-screen ${GeistSans.className}`}>
                 {children}
