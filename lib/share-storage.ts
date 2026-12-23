@@ -5,7 +5,6 @@ import path from "path"
 const DEBUG_ENABLED = process.env.DEBUG_ENABLED || false
 const log = DEBUG_ENABLED ? console.log : () => {}
 const logError = DEBUG_ENABLED ? console.error : () => {}
-const logWarn = DEBUG_ENABLED ? console.warn : () => {}
 
 const STORAGE_DIR = path.join(process.cwd(), ".secure-shares")
 const STORAGE_FILE = path.join(STORAGE_DIR, "shares.json")
@@ -25,6 +24,11 @@ export interface ShareData {
   createdAt: string
 }
 
+export type ConsumeResult =
+  | { status: "ok"; share: ShareData }
+  | { status: "missing" }
+  | { status: "exhausted" }
+
 interface FileStorage {
   [key: string]: {
     data: ShareData
@@ -32,44 +36,88 @@ interface FileStorage {
   }
 }
 
+// ─── Choix du stockage ─────────────────────────────────────────────────────
+// Un seul stockage fait foi : Redis s'il est configuré, sinon le fichier local.
+// Redis configuré mais injoignable est une erreur, jamais un repli silencieux
+// sur le fichier : un partage supprimé ou épuisé ne doit pas pouvoir y survivre.
+
+function redisCredentials(): { url: string; token: string } | null {
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    process.env.REDIS_URL
+
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN
+
+  return url && token ? { url, token } : null
+}
+
 let redis: any = null
-let redisInitialized = false
 
-async function initRedis() {
-  if (redisInitialized) return redis
+/**
+ * Renvoie le client Redis, ou `null` si Redis n'est pas configuré.
+ * Lève une erreur si Redis est configuré mais injoignable ; l'échec n'est pas
+ * mémorisé, la connexion est retentée à l'appel suivant.
+ */
+async function getRedis(): Promise<any | null> {
+  if (redis) return redis
 
-  try {
-    const redisUrl =
-      process.env.UPSTASH_REDIS_REST_URL ||
-      process.env.KV_REST_API_URL ||
-      process.env.REDIS_URL
+  const credentials = redisCredentials()
+  if (!credentials) return null
 
-    const redisToken =
-      process.env.UPSTASH_REDIS_REST_TOKEN ||
-      process.env.KV_REST_API_TOKEN ||
-      process.env.UPSTASH_REDIS_REST_TOKEN
+  const { Redis } = await import("@upstash/redis")
+  const client = new Redis(credentials)
+  await client.ping()
+  log("✅ Redis initialized successfully")
+  redis = client
+  return redis
+}
 
-    if (redisUrl && redisToken) {
-      const { Redis } = await import("@upstash/redis")
+function redisTtl(ttlSeconds: number): number {
+  return Math.max(300, Math.min(ttlSeconds, 7 * 24 * 60 * 60))
+}
 
-      redis = new Redis({
-        url: redisUrl,
-        token: redisToken,
-      })
+function parseShare(raw: unknown): ShareData {
+  if (typeof raw === "string") return JSON.parse(raw) as ShareData
+  if (typeof raw === "object" && raw !== null) return raw as ShareData
+  throw new Error(`Unexpected Redis result type: ${typeof raw}`)
+}
 
-      const pingResult = await redis.ping()
-      log("✅ Redis initialized successfully, ping result:", pingResult)
-      redisInitialized = true
-      return redis
-    } else {
-      log("⚠️ No Redis credentials found in environment variables")
-    }
-  } catch (error) {
-    logWarn("❌ Redis initialization failed:", error)
-    redis = null
-    redisInitialized = true
-  }
-  return null
+// Consomme une lecture en une seule opération côté Redis : vérifie l'existence
+// et le compteur, incrémente, supprime à la dernière lecture. KEEPTTL conserve
+// l'expiration, et une clé absente n'est jamais recréée.
+const CONSUME_SCRIPT = `
+local raw = redis.call('GET', KEYS[1])
+if not raw then return {'missing'} end
+local share = cjson.decode(raw)
+local views = tonumber(share.currentViews) or 0
+local max = tonumber(share.maxViews) or 1
+if views >= max then
+  redis.call('DEL', KEYS[1])
+  return {'exhausted'}
+end
+share.currentViews = views + 1
+local encoded = cjson.encode(share)
+if share.currentViews >= max then
+  redis.call('DEL', KEYS[1])
+else
+  redis.call('SET', KEYS[1], encoded, 'KEEPTTL')
+end
+return {'ok', encoded}
+`
+
+// ─── Stockage fichier ──────────────────────────────────────────────────────
+
+// Toute lecture-modification-écriture du fichier passe par cette file, pour
+// que deux requêtes simultanées ne se marchent pas dessus.
+let fileQueue: Promise<unknown> = Promise.resolve()
+
+function withFileLock<T>(task: () => Promise<T>): Promise<T> {
+  const run = fileQueue.then(task, task)
+  fileQueue = run.catch(() => undefined)
+  return run
 }
 
 async function ensureStorageDir() {
@@ -79,48 +127,40 @@ async function ensureStorageDir() {
   }
 }
 
-async function loadFileStorage(): Promise<FileStorage> {
-  try {
-    await ensureStorageDir()
-    if (existsSync(STORAGE_FILE)) {
-      const content = await readFile(STORAGE_FILE, "utf-8")
-      const storage = JSON.parse(content) as FileStorage
-
-      const now = Date.now()
-      const cleaned: FileStorage = {}
-      let removedCount = 0
-
-      for (const [key, value] of Object.entries(storage)) {
-        if (value.expiresAt > now) {
-          cleaned[key] = value
-        } else {
-          removedCount++
-        }
-      }
-
-      if (removedCount > 0) {
-        log(`🧹 Cleaned ${removedCount} expired shares from file storage`)
-        await saveFileStorage(cleaned)
-      }
-
-      return cleaned
-    }
-  } catch (error) {
-    logError("❌ Failed to load file storage:", error)
-  }
-  return {}
-}
-
 async function saveFileStorage(storage: FileStorage): Promise<void> {
-  try {
-    await ensureStorageDir()
-    await writeFile(STORAGE_FILE, JSON.stringify(storage, null, 2))
-  } catch (error) {
-    logError("❌ Failed to save file storage:", error)
-    throw error
-  }
+  await ensureStorageDir()
+  await writeFile(STORAGE_FILE, JSON.stringify(storage, null, 2))
 }
 
+/** À appeler sous `withFileLock`. Retire au passage les partages expirés. */
+async function loadFileStorage(): Promise<FileStorage> {
+  await ensureStorageDir()
+  if (!existsSync(STORAGE_FILE)) return {}
+
+  const storage = JSON.parse(await readFile(STORAGE_FILE, "utf-8")) as FileStorage
+  const now = Date.now()
+  const cleaned: FileStorage = {}
+  let removedCount = 0
+
+  for (const [key, value] of Object.entries(storage)) {
+    if (value.expiresAt > now) {
+      cleaned[key] = value
+    } else {
+      removedCount++
+    }
+  }
+
+  if (removedCount > 0) {
+    log(`🧹 Cleaned ${removedCount} expired shares from file storage`)
+    await saveFileStorage(cleaned)
+  }
+
+  return cleaned
+}
+
+// ─── API ───────────────────────────────────────────────────────────────────
+
+/** Enregistre un partage. Renvoie `false` si le stockage a échoué. */
 export async function storeData(
   key: string,
   data: ShareData,
@@ -128,126 +168,104 @@ export async function storeData(
 ): Promise<boolean> {
   log(`📦 Storing data with key: ${key}, ID: ${data.id}, TTL: ${ttlSeconds}s`)
 
-  const expiresAt = Date.now() + ttlSeconds * 1000
-  let redisStored = false
-  let fileStored = false
-
-  const redisClient = await initRedis()
-
-  if (redisClient) {
-    try {
-      const safeTtl = Math.max(300, Math.min(ttlSeconds, 7 * 24 * 60 * 60))
-      await redisClient.setex(key, safeTtl, JSON.stringify(data))
-      redisStored = true
-    } catch (error) {
-      logError("❌ Redis storage failed:", error)
-    }
-  }
-
   try {
-    const fileStorage = await loadFileStorage()
-    fileStorage[key] = { data, expiresAt }
-    await saveFileStorage(fileStorage)
-    fileStored = true
-  } catch (error) {
-    logError("❌ File storage failed:", error)
-  }
+    const redisClient = await getRedis()
 
-  return redisStored || fileStored
+    if (redisClient) {
+      await redisClient.setex(key, redisTtl(ttlSeconds), JSON.stringify(data))
+      return true
+    }
+
+    await withFileLock(async () => {
+      const fileStorage = await loadFileStorage()
+      fileStorage[key] = { data, expiresAt: Date.now() + ttlSeconds * 1000 }
+      await saveFileStorage(fileStorage)
+    })
+    return true
+  } catch (error) {
+    logError("❌ Storage failed:", error)
+    return false
+  }
 }
 
+/** Lit un partage sans le consommer. Lève une erreur si le stockage est injoignable. */
 export async function getData(key: string): Promise<ShareData | null> {
   log(`🔍 Retrieving data with key: ${key}`)
 
-  const redisClient = await initRedis()
+  const redisClient = await getRedis()
 
   if (redisClient) {
-    try {
-      const result = await redisClient.get(key)
-      if (result) {
-        let parsed: any
-        if (typeof result === "string") {
-          parsed = JSON.parse(result)
-        } else if (typeof result === "object" && result !== null) {
-          parsed = result
-        } else {
-          throw new Error(`Unexpected Redis result type: ${typeof result}`)
-        }
-        return parsed as ShareData
-      }
-    } catch (error) {
-      logError("❌ Redis get failed:", error)
-    }
+    const result = await redisClient.get(key)
+    return result ? parseShare(result) : null
   }
 
-  try {
+  return withFileLock(async () => {
     const fileStorage = await loadFileStorage()
-    const stored = fileStorage[key]
-
-    if (stored) {
-      if (stored.expiresAt > Date.now()) {
-        return stored.data
-      } else {
-        delete fileStorage[key]
-        await saveFileStorage(fileStorage)
-      }
-    }
-  } catch (error) {
-    logError("❌ File storage get failed:", error)
-  }
-
-  return null
+    return fileStorage[key]?.data ?? null
+  })
 }
 
+/** Supprime un partage. Lève une erreur si la suppression n'est pas confirmée. */
 export async function deleteData(key: string): Promise<void> {
   log(`🗑️ Deleting data with key: ${key}`)
 
-  const redisClient = await initRedis()
+  const redisClient = await getRedis()
 
   if (redisClient) {
-    try {
-      await redisClient.del(key)
-    } catch (error) {
-      logError("❌ Redis delete failed:", error)
-    }
+    await redisClient.del(key)
+    return
   }
 
-  try {
+  await withFileLock(async () => {
     const fileStorage = await loadFileStorage()
     if (fileStorage[key]) {
       delete fileStorage[key]
       await saveFileStorage(fileStorage)
     }
-  } catch (error) {
-    logError("❌ File storage delete failed:", error)
-  }
+  })
 }
 
-export async function updateData(
-  key: string,
-  data: ShareData,
-  ttlSeconds: number,
-): Promise<void> {
-  log(`🔄 Updating data with key: ${key}`)
+/**
+ * Consomme une lecture de façon atomique : incrémente le compteur et supprime
+ * le partage à la dernière lecture autorisée. Un partage absent (expiré,
+ * supprimé, déjà épuisé) n'est jamais recréé.
+ */
+export async function consumeView(key: string): Promise<ConsumeResult> {
+  log(`📈 Consuming one view for key: ${key}`)
 
-  const expiresAt = Date.now() + ttlSeconds * 1000
-
-  const redisClient = await initRedis()
+  const redisClient = await getRedis()
 
   if (redisClient) {
-    try {
-      const safeTtl = Math.max(300, Math.min(ttlSeconds, 7 * 24 * 60 * 60))
-      await redisClient.setex(key, safeTtl, JSON.stringify(data))
-    } catch (error) {
-      logError("❌ Redis update failed:", error)
-    }
+    const reply = (await redisClient.eval(CONSUME_SCRIPT, [key], [])) as unknown[]
+    const status = Array.isArray(reply) ? reply[0] : undefined
+
+    if (status === "ok") return { status: "ok", share: parseShare(reply[1]) }
+    if (status === "exhausted") return { status: "exhausted" }
+    if (status === "missing") return { status: "missing" }
+    throw new Error("Unexpected reply from the consume script")
   }
 
-  try {
+  return withFileLock(async (): Promise<ConsumeResult> => {
     const fileStorage = await loadFileStorage()
-    fileStorage[key] = { data, expiresAt }
+    const stored = fileStorage[key]
+
+    if (!stored) return { status: "missing" }
+
+    if (stored.data.currentViews >= stored.data.maxViews) {
+      delete fileStorage[key]
+      await saveFileStorage(fileStorage)
+      return { status: "exhausted" }
+    }
+
+    const share: ShareData = { ...stored.data, currentViews: stored.data.currentViews + 1 }
+
+    if (share.currentViews >= share.maxViews) {
+      delete fileStorage[key]
+    } else {
+      fileStorage[key] = { ...stored, data: share }
+    }
     await saveFileStorage(fileStorage)
-  } catch (error) {
-    logError("❌ File storage update failed:", error)
-  }
+
+    return { status: "ok", share }
+  })
 }

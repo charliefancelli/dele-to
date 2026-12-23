@@ -1,11 +1,12 @@
 "use server"
 
-import { createHash, randomUUID, randomBytes, timingSafeEqual } from "crypto"
+import { createHash, randomUUID, randomBytes, scrypt, timingSafeEqual } from "crypto"
+import { promisify } from "util"
 import {
   storeData,
   getData,
-  updateData,
   deleteData,
+  consumeView,
   type ShareData,
 } from "@/lib/share-storage"
 
@@ -15,9 +16,40 @@ const log = DEBUG_ENABLED ? console.log : () => {}
 const logError = DEBUG_ENABLED ? console.error : () => {}
 const logWarn = DEBUG_ENABLED ? console.warn : () => {}
 
-function hashPassword(password: string): string {
-  const salt = process.env.SALT || "default-salt-change-in-production"
-  return Buffer.from(password + salt).toString("base64")
+const scryptAsync = promisify(scrypt) as (password: string, salt: Uint8Array, keyLength: number) => Promise<Buffer>
+const PASSWORD_HASH_PREFIX = "scrypt"
+const PASSWORD_KEY_LENGTH = 32
+
+function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
+// Format stocké : scrypt$<sel>$<dérivé>, sel aléatoire propre à chaque partage.
+async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16)
+  const derived = await scryptAsync(password, new Uint8Array(salt), PASSWORD_KEY_LENGTH)
+  return `${PASSWORD_HASH_PREFIX}$${salt.toString("base64url")}$${derived.toString("base64url")}`
+}
+
+async function verifyPassword(password: string, storedHash: string | undefined): Promise<boolean> {
+  if (!storedHash || typeof password !== "string") return false
+
+  const [scheme, salt, expected] = storedHash.split("$")
+  if (scheme === PASSWORD_HASH_PREFIX && salt && expected) {
+    const expectedBytes = new Uint8Array(Buffer.from(expected, "base64url"))
+    const derived = await scryptAsync(password, new Uint8Array(Buffer.from(salt, "base64url")), expectedBytes.length)
+    return constantTimeEqual(new Uint8Array(derived), expectedBytes)
+  }
+
+  // Ancien format (base64 du mot de passe et d'un sel global), encore présent
+  // sur les partages créés avant ce changement. Ils expirent en 7 jours au plus :
+  // cette branche pourra être retirée ensuite.
+  const legacySalt = process.env.SALT || "default-salt-change-in-production"
+  const legacyHash = Buffer.from(password + legacySalt).toString("base64")
+  return constantTimeEqual(
+    new Uint8Array(createHash("sha256").update(legacyHash).digest()),
+    new Uint8Array(createHash("sha256").update(storedHash).digest()),
+  )
 }
 
 function generateCapability(): string {
@@ -34,7 +66,7 @@ function verifyCapability(capability: string | undefined, expectedHash: string |
 
   const actual = new Uint8Array(createHash("sha256").update(capability).digest())
   const expected = new Uint8Array(Buffer.from(expectedHash, "base64url"))
-  return actual.length === expected.length && timingSafeEqual(actual, expected)
+  return constantTimeEqual(actual, expected)
 }
 
 function generateShareId(linkType: string = "standard"): string {
@@ -125,7 +157,7 @@ export async function createSecureShare(data: {
       maxViews: data.maxViews,
       currentViews: 0,
       requirePassword: data.requirePassword,
-      passwordHash: data.requirePassword && data.password ? hashPassword(data.password) : undefined,
+      passwordHash: data.requirePassword && data.password ? await hashPassword(data.password) : undefined,
       readCapabilityHash: hashCapability(readCapability),
       deleteCapabilityHash: hashCapability(deleteCapability),
       createdAt: now.toISOString(),
@@ -209,43 +241,40 @@ export async function getSecureShare(id: string, password?: string, readCapabili
         log("🔒 Password required but not provided")
         return { success: false, error: "Password required" }
       }
-      if (share.passwordHash !== hashPassword(password)) {
+      if (!(await verifyPassword(password, share.passwordHash))) {
         log("❌ Incorrect password provided")
         return { success: false, error: "Incorrect password" }
       }
     }
 
-    // Increment view count
-    share.currentViews++
-    log(`📈 Incremented view count to: ${share.currentViews}`)
+    // Consomme une lecture de façon atomique : deux lectures simultanées ne
+    // peuvent pas dépasser la limite, et un partage supprimé entre-temps n'est
+    // pas recréé. Si la suppression de la dernière lecture échoue, une erreur
+    // est levée et le contenu n'est pas renvoyé.
+    const consumed = await consumeView(key)
 
-    // If this was the last allowed view, delete the share
-    if (share.currentViews >= share.maxViews) {
-      log("🗑️ Last view reached, deleting share")
-      await deleteData(key)
-    } else {
-      // Update the share with new view count
-      const expiresAt = new Date(share.expiresAt)
-      const now = new Date()
-      const remainingTtl = Math.floor((expiresAt.getTime() - now.getTime()) / 1000)
-
-      if (remainingTtl > 0) {
-        await updateData(key, share, remainingTtl)
-      }
+    if (consumed.status === "missing") {
+      return { success: false, error: "Share not found or has expired" }
     }
+    if (consumed.status === "exhausted") {
+      return { success: false, error: "This share has reached its maximum view limit" }
+    }
+
+    const current = consumed.share
+    log(`📈 View count is now: ${current.currentViews}/${current.maxViews}`)
 
     // Return encrypted data - decryption happens client-side
     return {
       success: true,
       data: {
-        id: share.id,
-        title: share.title,
-        encryptedContent: share.encryptedContent,
-        iv: share.iv,
-        expiresAt: share.expiresAt,
-        maxViews: share.maxViews,
-        currentViews: share.currentViews,
-        requirePassword: share.requirePassword,
+        id: current.id,
+        title: current.title,
+        encryptedContent: current.encryptedContent,
+        iv: current.iv,
+        expiresAt: current.expiresAt,
+        maxViews: current.maxViews,
+        currentViews: current.currentViews,
+        requirePassword: current.requirePassword,
       },
     }
   } catch (error) {
